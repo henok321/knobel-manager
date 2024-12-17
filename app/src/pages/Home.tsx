@@ -1,13 +1,12 @@
-import { Heading } from '@chakra-ui/react';
-import Layout from '../components/Layout.tsx';
+import Layout from './Layout.tsx';
 
 const Home = () => (
-  <>
-    <Layout>
-      <Heading>Home</Heading>
+  <Layout>
+    <div>
+      <h1>Home</h1>
       <p>Hello World</p>
-    </Layout>{' '}
-  </>
+    </div>
+  </Layout>
 );
 
 export default Home;
