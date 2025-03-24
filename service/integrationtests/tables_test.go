@@ -1,4 +1,4 @@
-package integration_tests
+package integrationtests
 
 import (
 	"database/sql"
@@ -19,7 +19,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables for gameID 1 and round number 2": {
@@ -30,7 +29,6 @@ func TestTables(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables for game  and round forbidden": {
@@ -41,7 +39,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-2"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables game not found": {
@@ -51,7 +48,6 @@ func TestTables(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables round not found": {
@@ -62,7 +58,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables invalid round number": {
@@ -73,7 +68,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get tables invalid game id": {
@@ -84,7 +78,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table for gameID 1 and round number 2 by number 1": {
@@ -95,7 +88,6 @@ func TestTables(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number game forbidden": {
@@ -106,7 +98,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-2"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number game not found": {
@@ -117,7 +108,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by id round not found": {
@@ -128,7 +118,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number table not found": {
@@ -139,7 +128,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number with invalid game id": {
@@ -150,7 +138,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number with invalid round number": {
@@ -161,7 +148,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 		"get table by number with invalid table number": {
@@ -172,7 +158,6 @@ func TestTables(t *testing.T) {
 			requestHeaders: map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_with_tables.sql")
-
 			},
 		},
 	}
@@ -181,7 +166,6 @@ func TestTables(t *testing.T) {
 	defer teardownDatabase()
 
 	db, err := sql.Open("postgres", dbConn)
-
 	if err != nil {
 		t.Fatalf("Failed to open database connection: %v", err)
 	}
@@ -198,6 +182,7 @@ func TestTables(t *testing.T) {
 			if tc.setup != nil {
 				tc.setup(db)
 			}
+
 			defer executeSQLFile(t, db, "./test_data/cleanup.sql")
 			newTestRequest(t, tc, server)
 		})

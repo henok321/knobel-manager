@@ -1,14 +1,9 @@
-package integration_tests
+package integrationtests
 
 import (
 	"bytes"
 	"context"
 	"database/sql"
-
-	"github.com/henok321/knobel-manager-service/integration_tests/mock"
-	pg "gorm.io/driver/postgres"
-	"gorm.io/gorm"
-
 	"io"
 	"log"
 	"net/http"
@@ -17,6 +12,10 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
+
+	"github.com/henok321/knobel-manager-service/integrationtests/mock"
+	pg "gorm.io/driver/postgres"
+	"gorm.io/gorm"
 
 	"github.com/henok321/knobel-manager-service/internal/routes"
 	"github.com/pressly/goose/v3"
@@ -85,6 +84,7 @@ func executeSQLFile(t *testing.T, db *sql.DB, filepath string) {
 	if err != nil {
 		t.Fatalf("failed to read SQL file: %v", err)
 	}
+
 	_, err = db.Exec(string(content))
 	if err != nil {
 		t.Fatalf("failed to execute SQL file: %v", err)
@@ -93,19 +93,19 @@ func executeSQLFile(t *testing.T, db *sql.DB, filepath string) {
 
 func runGooseUp(t *testing.T, db *sql.DB) {
 	migrationsDir := filepath.Join("..", "db_migration")
+
 	if err := goose.SetDialect("postgres"); err != nil {
 		t.Fatalf("goose failed to set dialect: %v", err)
 	}
+
 	if err := goose.Up(db, migrationsDir); err != nil {
 		t.Fatalf("goose failed to run migrations: %v", err)
 	}
 }
 
 func setupTestServer() (*httptest.Server, func(*httptest.Server)) {
-
 	url := os.Getenv("DATABASE_URL")
 	database, err := gorm.Open(pg.Open(url), &gorm.Config{})
-
 	if err != nil {
 		log.Fatalln("Starting application failed, cannot start connect to database", err)
 	}
@@ -122,6 +122,7 @@ func setupTestServer() (*httptest.Server, func(*httptest.Server)) {
 
 func setupTestDatabase(t *testing.T) (string, func()) {
 	ctx := context.Background()
+
 	pgContainer, err := postgres.Run(ctx, "docker.io/postgres:16-alpine", postgres.WithDatabase("knobel-manager-service"), postgres.WithUsername("test"), postgres.WithPassword("secret"), testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").
 		WithOccurrence(2).WithStartupTimeout(5*time.Second)))
 	if err != nil {

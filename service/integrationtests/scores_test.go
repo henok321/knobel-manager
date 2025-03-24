@@ -1,4 +1,4 @@
-package integration_tests
+package integrationtests
 
 import (
 	"database/sql"
@@ -19,7 +19,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score not game owner": {
@@ -30,7 +29,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-2"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score game not found": {
@@ -41,7 +39,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score round not found": {
@@ -52,7 +49,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score table not found": {
@@ -63,7 +59,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score invalid gameID": {
@@ -74,7 +69,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score invalid roundNumber": {
@@ -85,7 +79,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score invalid tableNumber": {
@@ -96,7 +89,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 		"Update score invalid request body": {
@@ -107,7 +99,6 @@ func TestScores(t *testing.T) {
 			requestHeaders:     map[string]string{"Authorization": "Bearer sub-1"},
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup_assigned.sql")
-
 			},
 		},
 	}
@@ -116,7 +107,6 @@ func TestScores(t *testing.T) {
 	defer teardownDatabase()
 
 	db, err := sql.Open("postgres", dbConn)
-
 	if err != nil {
 		t.Fatalf("Failed to open database connection: %v", err)
 	}
@@ -133,6 +123,7 @@ func TestScores(t *testing.T) {
 			if tc.setup != nil {
 				tc.setup(db)
 			}
+
 			defer executeSQLFile(t, db, "./test_data/cleanup.sql")
 			newTestRequest(t, tc, server)
 		})

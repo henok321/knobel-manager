@@ -1,4 +1,4 @@
-package integration_tests
+package integrationtests
 
 import (
 	"database/sql"
@@ -106,7 +106,6 @@ func TestPlayers(t *testing.T) {
 	defer teardownDatabase()
 
 	db, err := sql.Open("postgres", dbConn)
-
 	if err != nil {
 		t.Fatalf("Failed to open database connection: %v", err)
 	}
@@ -123,6 +122,7 @@ func TestPlayers(t *testing.T) {
 			if tc.setup != nil {
 				tc.setup(db)
 			}
+
 			defer executeSQLFile(t, db, "./test_data/cleanup.sql")
 			newTestRequest(t, tc, server)
 		})

@@ -1,4 +1,4 @@
-package integration_tests
+package integrationtests
 
 import (
 	"database/sql"
@@ -14,7 +14,6 @@ func TestHealthCheck(t *testing.T) {
 		defer teardownDatabase()
 
 		db, err := sql.Open("postgres", dbConn)
-
 		if err != nil {
 			t.Fatalf("Failed to open database connection: %v", err)
 		}

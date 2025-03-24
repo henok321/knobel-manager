@@ -1,4 +1,4 @@
-package integration_tests
+package integrationtests
 
 import (
 	"database/sql"
@@ -111,7 +111,6 @@ func TestGames(t *testing.T) {
 			expectedStatusCode: http.StatusForbidden,
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup.sql")
-
 			},
 		},
 		"Delete an existing game": {
@@ -121,7 +120,6 @@ func TestGames(t *testing.T) {
 			expectedStatusCode: http.StatusNoContent,
 			setup: func(db *sql.DB) {
 				executeSQLFile(t, db, "./test_data/games_setup.sql")
-
 			},
 		},
 		"Delete an existing Game not found": {
@@ -172,7 +170,6 @@ func TestGames(t *testing.T) {
 	defer teardownDatabase()
 
 	db, err := sql.Open("postgres", dbConn)
-
 	if err != nil {
 		t.Fatalf("Failed to open database connection: %v", err)
 	}
@@ -189,6 +186,7 @@ func TestGames(t *testing.T) {
 			if tc.setup != nil {
 				tc.setup(db)
 			}
+
 			defer executeSQLFile(t, db, "./test_data/cleanup.sql")
 			newTestRequest(t, tc, server)
 		})
