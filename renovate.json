@@ -24,6 +24,9 @@
   "pre-commit": {
     "enabled": true
   },
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "vulnerabilityAlerts": {
     "description": "Security fixes skip the release age; no automerge, so a fresh release gets a human look before it deploys",
     "minimumReleaseAge": null,
@@ -48,14 +51,17 @@
       "automerge": true
     },
     {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": false
+    },
+    {
       "description": "Weekly lock file maintenance",
       "matchFileNames": ["app/**"],
-      "lockFileMaintenance": {
-        "enabled": true,
-        "schedule": ["before 6am on wednesday"],
-        "minimumReleaseAge": null,
-        "automerge": false
-      }
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": true,
+      "schedule": ["before 6am on wednesday"],
+      "automerge": false,
+      "minimumReleaseAge": null
     },
     {
       "description": "Service dependencies wait 3 days before an update PR",
@@ -85,6 +91,17 @@
         "!golang.org/x/vuln"
       ],
       "enabled": false
+    },
+    {
+      "description": "Root workflows and hooks: the stricter side's release age (app's 7 days)",
+      "matchFileNames": [".github/**", ".pre-commit-config.yaml"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Automerge non-major updates to root workflows and hooks",
+      "matchFileNames": [".github/**", ".pre-commit-config.yaml"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "automerge": true
     },
     {
       "description": "A postgres major bump needs pg_upgrade on the server, never an automerge",
