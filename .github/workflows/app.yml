@@ -118,6 +118,8 @@ jobs:
         uses: ./.github/actions/setup-project
 
       - name: Build
+        env:
+          VITE_COMMIT_SHA: ${{ github.sha }}
         run: pnpm build
 
       - name: Upload build artifact
