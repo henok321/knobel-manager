@@ -4,7 +4,8 @@
 GOARCH ?= $(shell go env GOARCH)
 GOOS ?= $(shell go env GOOS)
 OUTPUT := bin/knobel-manager-service
-BUILD_FLAGS := -ldflags="-s -w -extldflags '-static'"
+GIT_SHA ?= dev
+BUILD_FLAGS := -ldflags="-s -w -extldflags '-static' -X main.commit=$(GIT_SHA)"
 CMD_DIR := ./cmd
 
 .PHONY: all help check-deps setup reset openapi-generate openapi-validate lint lint-all update test build clean

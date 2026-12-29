@@ -10,11 +10,13 @@ import (
 
 type HealthHandler struct {
 	healthService *healthpkg.Service
+	commit        string
 }
 
-func NewHealthHandler(healthService *healthpkg.Service) *HealthHandler {
+func NewHealthHandler(healthService *healthpkg.Service, commit string) *HealthHandler {
 	return &HealthHandler{
 		healthService: healthService,
+		commit:        commit,
 	}
 }
 
@@ -40,4 +42,10 @@ func (h *HealthHandler) ReadinessCheck(writer http.ResponseWriter, request *http
 	}
 
 	writeJSON(request.Context(), writer, statusCode, response)
+}
+
+func (h *HealthHandler) GetVersion(writer http.ResponseWriter, request *http.Request) {
+	slog.DebugContext(request.Context(), "Handle version request")
+
+	writeJSON(request.Context(), writer, http.StatusOK, health.VersionResponse{Commit: h.commit})
 }

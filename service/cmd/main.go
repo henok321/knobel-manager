@@ -27,6 +27,8 @@ import (
 	"github.com/henok321/knobel-manager-service/pkg/audit"
 )
 
+var commit = "dev"
+
 func init() {
 	switch os.Getenv("ENVIRONMENT") {
 	case "local":
@@ -176,7 +178,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	router := routes.SetupRouter(gormDB, authClient, healthService, openAPIConfig, swaggerDocs)
+	router := routes.SetupRouter(gormDB, authClient, healthService, commit, openAPIConfig, swaggerDocs)
 
 	mainServer := &http.Server{
 		Addr:         ":8080",

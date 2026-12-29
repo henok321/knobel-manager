@@ -2,6 +2,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27-trixie AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
+ARG GIT_SHA=dev
 
 WORKDIR /app
 
@@ -23,7 +24,7 @@ COPY ./Makefile ./Makefile
 
 RUN --mount=type=cache,id=s/0a561279-1c47-492c-98c8-f862b01d4267-/go/pkg/mod,target=/go/pkg/mod \
     --mount=type=cache,id=s/0a561279-1c47-492c-98c8-f862b01d4267-/root/.cache/go-build,target=/root/.cache/go-build \
-     GOOS="$TARGETOS" GOARCH="$TARGETARCH" make build
+     GOOS="$TARGETOS" GOARCH="$TARGETARCH" GIT_SHA="$GIT_SHA" make build
 
 FROM debian:trixie-slim
 

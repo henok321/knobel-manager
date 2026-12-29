@@ -32,7 +32,7 @@ The system uses a client-server model:
 - **Authentication**: Firebase JWT tokens validated on each request
 - **Deployment**: GitHub Actions CI/CD pipeline
 - **Monitoring**: Prometheus metrics at `:9090/metrics`, health endpoints at `:8080/health/live` (liveness) and
-  `:8080/health/ready` (readiness)
+  `:8080/health/ready` (readiness); `/version` returns the deployed commit and CI verifies it after each deploy
 
 ## Prerequisites
 
@@ -87,7 +87,7 @@ make test                   # Run tests
 ## Build & Deploy
 
 ```sh
-make build                  # Build binary
+make build                  # Build binary (GIT_SHA=<sha> embeds the commit served at /version)
 set -a
 source .env
 set +a
