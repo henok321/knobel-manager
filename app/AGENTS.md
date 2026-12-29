@@ -31,7 +31,7 @@ element widths, computed styles), and check phone widths (320–375px) alongside
 
 ## Hard rules
 
-- **`src/store/api.gen.ts` is generated — never edit.** From a spec change: `make -C service openapi-generate`, then
+- **`src/store/api.gen.ts` is generated — never edit.** From a spec change: `make -C ../service openapi-generate`, then
   `pnpm api:gen && pnpm fix`; commit the result. CI re-generates and fails on drift.
 - **`src/store/baseApi.ts` is the codegen input — never overwrite.** It's also the only HTTP client (attaches Firebase
   JWT via `prepareHeaders`); don't add fetch/axios elsewhere.

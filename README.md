@@ -10,8 +10,8 @@ Tournament manager for the dice game "Knobeln" (aka "Schocken"): a React web app
 ## Local start
 
 ```bash
-(cd app && pnpm install && pnpm local)              # see app/README.md for prerequisites
-(cd service && make setup && go run cmd/main.go)    # see service/README.md for prerequisites
+(cd app && pnpm install && pnpm local)                                            # see app/README.md
+(cd service && make setup && set -a && . ./.env && set +a && go run cmd/main.go)  # see service/README.md
 ```
 
 ## CI
@@ -22,7 +22,7 @@ Two path-filtered GitHub Actions workflows and CodeQL live in `.github/workflows
 - `service.yml` runs on `service/**`: OpenAPI validation, pre-commit, tests, image build, Ansible deploy.
 - `codeql.yml` analyzes the Go service and the workflows.
 
-Live deploys are gated per side by the repository variables `APP_DEPLOY_ENABLED` and `SERVICE_DEPLOY_ENABLED`. Deploy
+Live deploys (and the service image push) are gated per side by the repository variables `APP_DEPLOY_ENABLED` and `SERVICE_DEPLOY_ENABLED`. Deploy
 jobs use the GitHub Environments `app-production` and `service-production`; all variables and secrets there carry an
 `APP_` or `SERVICE_` prefix. App PR previews deploy without the flag. Details are in `service/DEPLOYMENT.md` and the
 workflows.

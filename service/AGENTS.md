@@ -25,7 +25,7 @@ Docker Compose, and creates `.env` file with credentials. Database migrations ru
 via `goose`.
 
 Before running setup, download Firebase credentials from the Firebase Console and save as `firebaseServiceAccount.json`
-in the project root.
+in `service/`.
 
 ### Database
 
@@ -513,7 +513,8 @@ GitHub Actions workflows in the repo root's `.github/workflows/`:
 1. **Validate, Lint & Test** - Run in parallel
 
 - Validate OpenAPI: Ensures generated code matches spec (`make openapi-validate`)
-- Lint: Pre-commit hooks (golangci-lint, betterleaks, shellcheck, etc.) on the whole repo
+- Lint: Pre-commit hooks (golangci-lint, betterleaks, shellcheck, markdownlint, etc.) on the whole repo (app hooks
+  skipped; `app.yml` covers them)
 - Test: Full test suite (`make test`)
 
 1. **Build** - Triggers after all validations pass, and only when the repo variable `SERVICE_DEPLOY_ENABLED` is `true`:
