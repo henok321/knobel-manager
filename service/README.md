@@ -1,15 +1,15 @@
 # Knobel Manager Service
 
-[![CI/CD Pipeline](https://github.com/henok321/knobel-manager-service/actions/workflows/pipeline.yml/badge.svg)](https://github.com/henok321/knobel-manager-service/actions/workflows/pipeline.yml)
-[![CodeQL Advanced](https://github.com/henok321/knobel-manager-service/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager-service/actions/workflows/codeql.yml)
-[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager-service/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager-service)
+[![Service CI](https://github.com/henok321/knobel-manager/actions/workflows/service.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/service.yml)
+[![CodeQL Advanced](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager)
 
 ## Overview
 
 REST API service for the dice game "Knobeln" (aka "Schocken") tournament manager. Built with Go, OpenAPI-first design,
 PostgreSQL, and Firebase JWT authentication.
 
-**Client app**: [knobel-manager-app](https://github.com/henok321/knobel-manager-app)
+**Client app**: [app/](../app)
 
 ## Architecture
 
@@ -82,7 +82,7 @@ make openapi-generate        # Regenerate server code from spec
 
 ```sh
 make lint                   # Run golangci-lint only (fast)
-make lint-all               # Run all pre-commit hooks
+make lint-all               # Run all root pre-commit hooks (includes the app's; needs app/node_modules)
 make test                   # Run tests
 ```
 
@@ -96,8 +96,8 @@ set +a
 ./bin/knobel-manager-service    # Run binary (requires sourced .env)
 ```
 
-Deployment happens automatically via GitHub Actions on push to main. Server setup, TLS, backups and
-rollback are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
+Deployment happens automatically via GitHub Actions on push to main when `SERVICE_DEPLOY_ENABLED` is `true`. Server
+setup, TLS, backups and rollback are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Maintenance
 

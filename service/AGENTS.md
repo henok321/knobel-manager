@@ -8,7 +8,7 @@ This is a Go REST API service for managing "Knobeln/Schocken" (dice game) tourna
 managing games, teams, players, rounds, tables, and scores. The project uses OpenAPI-first design with generated server
 code, PostgreSQL for persistence, and Firebase JWT for authentication.
 
-Frontend: [knobel-manager-app](https://github.com/henok321/knobel-manager-app) (React)
+Frontend: [app/](../app) (React)
 
 ## Development Commands
 
@@ -20,8 +20,9 @@ Requires Go, Docker and pre-commit on `PATH`.
 make setup
 ```
 
-Sets up the development environment: installs pre-commit hooks, starts PostgreSQL via Docker Compose, and creates `.env`
-file with credentials. Database migrations run automatically at application startup via `goose`.
+Sets up the development environment: installs the root pre-commit hooks for the whole repo, starts PostgreSQL via
+Docker Compose, and creates `.env` file with credentials. Database migrations run automatically at application startup
+via `goose`.
 
 Before running setup, download Firebase credentials from the Firebase Console and save as `firebaseServiceAccount.json`
 in the project root.
@@ -58,11 +59,11 @@ CI/CD runs `make openapi-validate` in parallel with lint and test jobs. The buil
 
 ```bash
 make lint       # go fmt, go fix, then golangci-lint with --fix (Go only)
-make lint-all   # Runs all pre-commit hooks (golangci-lint, sqlfluff, shellcheck, markdownlint, etc.)
+make lint-all   # Runs all root pre-commit hooks on the whole repo (golangci-lint, sqlfluff, shellcheck, app biome, ...)
 ```
 
-`make lint` is for quick Go-only linting during development. `make lint-all` runs the complete pre-commit hook suite for
-comprehensive validation before committing.
+`make lint` is for quick Go-only linting during development. `make lint-all` runs `pre-commit run --all-files` at the
+repo root, including the app hooks — those need `app/node_modules` (`pnpm --dir app install`).
 
 `make lint` runs `go fmt`, `go fix` and then golangci-lint through `go tool`, exiting 0 when `--fix` was all that was
 needed. Going through the pre-commit hook instead would need two invocations, because pre-commit fails a hook that
@@ -499,27 +500,29 @@ Required in `.env`:
 
 ## CI/CD
 
-GitHub Actions workflows in `.github/workflows/`:
+GitHub Actions workflows in the repo root's `.github/workflows/`:
 
-- **pipeline.yml** - Complete CI/CD pipeline (lint → test → build → deploy)
+- **app.yml** - App and API client CI/CD; runs on `app/**` and `service/openapi/**` changes
+- **service.yml** - This service's CI/CD pipeline (lint → test → build → deploy); runs on `service/**` changes
 - **codeql.yml** - Security and code quality analysis (CodeQL)
 
 ### Deployment Pipeline
 
-Single workflow runs on push to main with dependent jobs:
+`service.yml` runs on push to main and pull requests, with dependent jobs:
 
 1. **Validate, Lint & Test** - Run in parallel
 
 - Validate OpenAPI: Ensures generated code matches spec (`make openapi-validate`)
-- Lint: Pre-commit hooks (golangci-lint, betterleaks, shellcheck, markdownlint, etc.)
+- Lint: Pre-commit hooks (golangci-lint, betterleaks, shellcheck, etc.) on the whole repo
 - Test: Full test suite (`make test`)
 
-1. **Build** - Triggers after all validations pass:
+1. **Build** - Triggers after all validations pass, and only when the repo variable `SERVICE_DEPLOY_ENABLED` is `true`:
 
 - Builds multi-arch Docker image (amd64/arm64)
 - Pushes to GitHub Container Registry (`ghcr.io`)
 
-1. **Deploy** - Only from `main`, tracked via GitHub Environments (production):
+1. **Deploy** - Only from `main` and only when `SERVICE_DEPLOY_ENABLED` is `true`, tracked via the GitHub Environment
+   `service-production`:
 
 - Runs `ansible-playbook deploy/deploy.yml` against the VPS as `root`. It writes
   `/srv/knobel-manager/{compose.yaml,.env}` plus `/srv/edge/sites/knobel-manager.caddy`, then
@@ -537,16 +540,16 @@ Single workflow runs on push to main with dependent jobs:
 
 **On Pull Requests:** Only validation, lint, and test jobs run (build/deploy are skipped)
 
-Both workflows skip `**/*.md`, so **markdown is not linted in CI** — markdownlint runs only in pre-commit, which
-`make setup` installs. An edit made outside a local clone (the GitHub web UI) can therefore land a violation that
-reddens the next unrelated PR's lint job.
+`app.yml` and `service.yml` both exclude `**/*.md` from their path filters, so **markdown is not linted in CI** —
+markdownlint runs only in pre-commit, which `make setup` installs. An edit made outside a local clone (the GitHub web
+UI) can therefore land a violation that reddens the next unrelated PR's lint job.
 
 ### Security and Quality Analysis (CodeQL)
 
-- Runs on push to main, PRs, and weekly (Thursday 01:44 UTC)
+- Runs on push to main and PRs for `service/**` and `.github/**` changes, and weekly (Thursday 01:44 UTC)
 - Analyzes Go code and GitHub Actions workflows
 - Excludes generated code (`gen/`), vendor, tests, migrations
-- Results: [GitHub Security](https://github.com/henok321/knobel-manager-service/security)
+- Results: [GitHub Security](https://github.com/henok321/knobel-manager/security)
 - `govulncheck` runs in pre-commit hooks for dependency CVE scanning
 
 ### Test Coverage
