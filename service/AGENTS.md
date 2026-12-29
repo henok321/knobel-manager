@@ -567,14 +567,16 @@ curl https://api.knobel-manager.de/health/ready
 
 ### Required GitHub Secrets & Variables
 
-- **Variables:** `VPS_HOST` (server IP or hostname), `VPS_HOST_KEY` (`ssh-keyscan` line, pinned into
+All in the GitHub Environment `service-production`, prefixed `SERVICE_` so they can't be confused with the app's:
+
+- **Variables:** `SERVICE_VPS_HOST` (server IP or hostname), `SERVICE_VPS_HOST_KEY` (`ssh-keyscan` line, pinned into
   `known_hosts`)
-- **Secrets:** `VPS_SSH_KEY` (private key for `root`), `DB_PASSWORD` and `FIREBASE_SECRET` (rendered into
-  `/srv/knobel-manager/.env` by the playbook)
+- **Secrets:** `SERVICE_VPS_SSH_KEY` (private key for `root`), `SERVICE_DB_PASSWORD` and `SERVICE_FIREBASE_SECRET`
+  (mapped to `DB_PASSWORD`/`FIREBASE_SECRET` and rendered into `/srv/knobel-manager/.env` by the playbook)
 
 `ACME_EMAIL` moved to the homelab repo along with Caddy.
 
-`DB_PASSWORD` must match the password already stored in the `db-data` volume: Postgres ignores
+`SERVICE_DB_PASSWORD` must match the password already stored in the `db-data` volume: Postgres ignores
 `POSTGRES_PASSWORD` on an initialised data directory, so changing the secret alone leaves the app unable to authenticate
 and the deploy red. `ALTER USER` first, then the secret — see `DEPLOYMENT.md`. It also has to survive Compose
 interpolation: `.env` is Compose's own variable source, so a `$` in the value is expanded away and `FIREBASE_SECRET`
