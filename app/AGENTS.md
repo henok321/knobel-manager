@@ -81,4 +81,4 @@ Three-file RTK Query chain: `baseApi.ts` (hand-written) → `api.gen.ts` (genera
 ## Git
 
 - Never commit without asking; never push without explicit permission. No Claude attribution in commits.
-- lint-staged runs biome on commit (husky pre-commit); `pnpm check` runs on push (pre-push).
+- Root pre-commit runs biome on commit (`app-biome`); `pnpm check` runs on push (`app-check`).
