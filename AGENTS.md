@@ -17,7 +17,7 @@ generates its RTK Query client from the same file. To change the API:
 
 1. Edit `service/openapi/openapi.yaml`
 2. `make -C service openapi-generate`
-3. `pnpm --dir app api:gen`
+3. `cd app && pnpm api:gen` (run pnpm inside `app/`, so corepack picks the pinned pnpm version)
 4. Commit all of it in one PR
 
 A stale app client fails the `validate-client` job; a stale server generation fails `validate-openapi`.

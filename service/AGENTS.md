@@ -63,7 +63,7 @@ make lint-all   # Runs all root pre-commit hooks on the whole repo (golangci-lin
 ```
 
 `make lint` is for quick Go-only linting during development. `make lint-all` runs `pre-commit run --all-files` at the
-repo root, including the app hooks — those need `app/node_modules` (`pnpm --dir app install`).
+repo root, including the app hooks — those need `app/node_modules` (`cd app && pnpm install`).
 
 `make lint` runs `go fmt`, `go fix` and then golangci-lint through `go tool`, exiting 0 when `--fix` was all that was
 needed. Going through the pre-commit hook instead would need two invocations, because pre-commit fails a hook that

@@ -10,8 +10,8 @@ Tournament manager for the dice game "Knobeln" (aka "Schocken"): a React web app
 ## Local start
 
 ```bash
-cd app && pnpm install && pnpm local                   # see app/README.md for prerequisites
-cd service && make setup && go run cmd/main.go         # see service/README.md for prerequisites
+(cd app && pnpm install && pnpm local)              # see app/README.md for prerequisites
+(cd service && make setup && go run cmd/main.go)    # see service/README.md for prerequisites
 ```
 
 ## CI
