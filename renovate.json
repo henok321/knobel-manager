@@ -1,0 +1,103 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":prHourlyLimit2",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": [
+    "npm",
+    "gomod",
+    "dockerfile",
+    "docker-compose",
+    "github-actions",
+    "pre-commit"
+  ],
+  "labels": ["dependencies"],
+  "dependencyDashboard": true,
+  "prCreation": "immediate",
+  "schedule": ["at any time"],
+  "osvVulnerabilityAlerts": true,
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  },
+  "pre-commit": {
+    "enabled": true
+  },
+  "vulnerabilityAlerts": {
+    "description": "Security fixes skip the release age; no automerge, so a fresh release gets a human look before it deploys",
+    "minimumReleaseAge": null,
+    "automerge": false,
+    "labels": ["security"]
+  },
+  "packageRules": [
+    {
+      "description": "NPM Specific: Ensure lockfile integrity",
+      "matchManagers": ["npm"],
+      "postUpdateOptions": ["npmDedupe"]
+    },
+    {
+      "description": "App dependencies wait 7 days before an update PR",
+      "matchFileNames": ["app/**"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Automerge non-major updates",
+      "matchFileNames": ["app/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "automerge": true
+    },
+    {
+      "description": "Weekly lock file maintenance",
+      "matchFileNames": ["app/**"],
+      "lockFileMaintenance": {
+        "enabled": true,
+        "schedule": ["before 6am on wednesday"],
+        "minimumReleaseAge": null,
+        "automerge": false
+      }
+    },
+    {
+      "description": "Service dependencies wait 3 days before an update PR",
+      "matchFileNames": ["service/**"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Automerge service updates",
+      "matchFileNames": ["service/**"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["gomod"],
+      "postUpdateOptions": ["gomodTidy"]
+    },
+    {
+      "matchDatasources": ["golang-version"],
+      "enabled": true
+    },
+    {
+      "description": "Indirect modules are mostly tool deps; bumping them apart from their tools breaks the build. They move with direct deps and tools; security fixes still come as PRs",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "matchPackageNames": [
+        "!github.com/golangci/golangci-lint/v2",
+        "!github.com/oapi-codegen/oapi-codegen/v2",
+        "!golang.org/x/vuln"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge",
+      "matchFileNames": ["service/deploy/compose.yaml"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Action digests change almost daily; a release age would reset with every new digest and block automerge forever",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": null
+    }
+  ]
+}
