@@ -61,7 +61,7 @@ them later renames nothing, it just breaks the connection. To rotate the passwor
    # ALTER USER "knobel-manager" PASSWORD 'new-password';
    ```
 
-2. Update the `DB_PASSWORD` secret in GitHub.
+2. Update the `SERVICE_DB_PASSWORD` secret in GitHub.
 3. Re-run the pipeline. Until it finishes, new DB connections fail — the app still holds the old password.
    The playbook deletes the `.env.*~` backups that an older version of the template left behind.
 
@@ -145,12 +145,18 @@ expected and correct.
 
 ## GitHub secrets and variables
 
-| Name              | Kind     | Value                                              |
-|-------------------|----------|----------------------------------------------------|
-| `VPS_HOST`        | variable | server IP or hostname                              |
-| `VPS_HOST_KEY`    | variable | `ssh-keyscan -t ed25519 <host>` output, one line   |
-| `VPS_SSH_KEY`     | secret   | private key for `root` on the VPS                  |
-| `DB_PASSWORD`     | secret   | Postgres password (must match the existing volume) |
-| `FIREBASE_SECRET` | secret   | base64-encoded Firebase service account JSON       |
+The image `ghcr.io/henok321/knobel-manager-service` predates the monorepo: the package's *Manage Actions access* must
+grant `henok321/knobel-manager` write access, or the build job's push fails with 403.
+
+All live in the GitHub Environment `service-production`. The pipeline maps them to the unprefixed names the playbook
+and the container use (`SERVICE_DB_PASSWORD` → `DB_PASSWORD`, `SERVICE_FIREBASE_SECRET` → `FIREBASE_SECRET`).
+
+| Name                      | Kind     | Value                                              |
+|---------------------------|----------|----------------------------------------------------|
+| `SERVICE_VPS_HOST`        | variable | server IP or hostname                              |
+| `SERVICE_VPS_HOST_KEY`    | variable | `ssh-keyscan -t ed25519 <host>` output, one line   |
+| `SERVICE_VPS_SSH_KEY`     | secret   | private key for `root` on the VPS                  |
+| `SERVICE_DB_PASSWORD`     | secret   | Postgres password (must match the existing volume) |
+| `SERVICE_FIREBASE_SECRET` | secret   | base64-encoded Firebase service account JSON       |
 
 `ACME_EMAIL` moved to the homelab repo along with Caddy.

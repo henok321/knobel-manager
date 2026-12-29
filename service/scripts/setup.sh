@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [ ! -f ./firebaseServiceAccount.json ]; then
-  echo "firebaseServiceAccount.json is missing: download it from the Firebase Console into the project root." >&2
+  echo "firebaseServiceAccount.json is missing: download it from the Firebase Console into service/." >&2
   exit 1
 fi
 

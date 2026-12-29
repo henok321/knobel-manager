@@ -1,0 +1,29 @@
+# AGENTS.md
+
+Monorepo for Knobel Manager: `app/` is the React/Vite/pnpm frontend on Firebase Hosting, `service/` is the Go backend
+on a VPS via Docker/Ansible. Read `app/AGENTS.md` or `service/AGENTS.md` for the side you touch; this file covers only
+what spans both.
+
+## Layout
+
+- `app/` — pnpm only; CI in `.github/workflows/app.yml`.
+- `service/` — Go, Makefile, Docker, Ansible; CI in `.github/workflows/service.yml`.
+- `.github/` — workflows, composite actions and CodeQL config. `codeql.yml` covers the service and the workflows.
+
+## API contract
+
+`service/openapi/openapi.yaml` is the single source: the service generates its Go server code from it and the app
+generates its RTK Query client from the same file. To change the API:
+
+1. Edit `service/openapi/openapi.yaml`
+2. `make -C service openapi-generate`
+3. `cd app && pnpm api:gen` (run pnpm inside `app/`, so corepack picks the pinned pnpm version)
+4. Commit all of it in one PR
+
+A stale app client fails the `validate-client` job; a stale server generation fails `validate-openapi`.
+
+## Hooks and CI
+
+Hooks live once in the root `.pre-commit-config.yaml`; `make -C service setup` installs them for the whole repo. Run
+`pre-commit run --all-files` before committing (app hooks need `app/node_modules`). Live deploys are gated by
+`APP_DEPLOY_ENABLED` / `SERVICE_DEPLOY_ENABLED`, see `README.md`.

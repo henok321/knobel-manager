@@ -1,12 +1,12 @@
 # Knobel Manager App
 
-[![Pipeline](https://github.com/henok321/knobel-manager-app/actions/workflows/pipeline.yml/badge.svg)](https://github.com/henok321/knobel-manager-app/actions/workflows/pipeline.yml)
-[![CodeQL](https://github.com/henok321/knobel-manager-app/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/henok321/knobel-manager-app/actions/workflows/github-code-scanning/codeql)
-[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager-app/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager-app)
+[![App CI](https://github.com/henok321/knobel-manager/actions/workflows/app.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/app.yml)
+[![CodeQL](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager)
 
 Tournament manager for the dice game "Knobeln" (aka "Schocken"). React 19 + TypeScript + Redux Toolkit + Mantine UI
 
-**Backend service**: [knobel-manager-service](https://github.com/henok321/knobel-manager-service)
+**Backend service**: [service/](../service)
 
 ## Architecture
 

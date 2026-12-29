@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Tournament manager for the dice game "Knobeln" — React 19 + TypeScript + RTK Query + Mantine v9, built with Vite. Auth
-via Firebase JWT; all domain data from a separate backend (knobel-manager-service).
+via Firebase JWT; all domain data from the backend in [`service/`](../service).
 
 ## Commands
 
@@ -16,14 +16,14 @@ pnpm check              # CI gate: tsc --noEmit && biome ci && i18next status/li
 pnpm test               # node --test, native runner (no jest); single file: pnpm exec node --test <path>
 pnpm test:e2e           # Playwright; NOT in CI; writes real data to whatever /api proxies to
 pnpm knip               # unused files/exports/deps audit (CI runs it)
-pnpm api:gen            # regenerate src/store/api.gen.ts from live backend OpenAPI spec
+pnpm api:gen            # regenerate src/store/api.gen.ts from service/openapi/openapi.yaml
 pnpm build              # tsc -b && vite build --mode production
 pnpm deploy             # build + firebase deploy --only hosting
 ```
 
-pnpm only — never npm or yarn. CI: `check`, `knip`, `test`, `pnpm audit --prod --audit-level=high`, and
-`validate-client` (re-runs `api:gen`, fails on drift). Push to `main` deploys to Firebase hosting; PRs get a preview
-channel.
+pnpm only — never npm or yarn. CI (`.github/workflows/app.yml`): `check`, `knip`, `test`,
+`pnpm audit --prod --audit-level=high`, and `validate-client` (re-runs `api:gen`, fails on drift). Push to `main`
+deploys to Firebase hosting when `APP_DEPLOY_ENABLED` is `true`; same-repo PRs get a preview channel.
 
 Use the Playwright infrastructure for empirical verification whenever useful, not just for the e2e suite: drive a running
 dev server (`pnpm local`/`local:remote`) with the playwright MCP browser tools to measure real DOM behavior (overflow,
@@ -31,8 +31,8 @@ element widths, computed styles), and check phone widths (320–375px) alongside
 
 ## Hard rules
 
-- **`src/store/api.gen.ts` is generated — never edit.** Run `pnpm api:gen && pnpm fix` and commit the result; CI
-  re-generates and fails on drift.
+- **`src/store/api.gen.ts` is generated — never edit.** From a spec change: `make -C ../service openapi-generate`, then
+  `pnpm api:gen && pnpm fix`; commit the result. CI re-generates and fails on drift.
 - **`src/store/baseApi.ts` is the codegen input — never overwrite.** It's also the only HTTP client (attaches Firebase
   JWT via `prepareHeaders`); don't add fetch/axios elsewhere.
 - Cache tags are hand-wired in `src/store/api.ts` (`enhanceEndpoints`), not generated — wire `invalidatesTags` for every
@@ -81,4 +81,4 @@ Three-file RTK Query chain: `baseApi.ts` (hand-written) → `api.gen.ts` (genera
 ## Git
 
 - Never commit without asking; never push without explicit permission. No Claude attribution in commits.
-- lint-staged runs biome on commit (husky pre-commit); `pnpm check` runs on push (pre-push).
+- Root pre-commit runs biome on commit (`app-biome`); `pnpm check` runs on push (`app-check`).

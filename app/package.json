@@ -20,12 +20,8 @@
     "knip": "knip",
     "knip:fix": "knip --fix --format",
     "preview": "vite preview",
-    "prepare": "husky",
     "clean": "rm -rf node_modules dist",
     "deploy": "pnpm build && firebase deploy --only hosting"
-  },
-  "lint-staged": {
-    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
   },
   "dependencies": {
     "@mantine/core": "^9.9.2",
@@ -54,10 +50,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "^1.0.0",
-    "husky": "^9.1.7",
     "i18next-cli": "^1.100.0",
     "knip": "^6.58.0",
-    "lint-staged": "^17.7.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-plugin-mkcert": "^2.1.0"
