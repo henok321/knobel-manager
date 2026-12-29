@@ -39,7 +39,7 @@ repos:
     rev: v2.0.3
     hooks:
       - id: betterleaks
-        files: ^(service/|[^/]+$)
+        files: ^(service/|\.github/|[^/]+$)
   - repo: https://github.com/EbodShojaei/bake
     rev: v1.5.0
     hooks:
@@ -117,7 +117,7 @@ repos:
       - id: app-check
         name: app-check
         stages: [ pre-push ]
-        entry: pnpm --dir app check
+        entry: bash -c 'cd app && pnpm check'
         language: system
         files: ^app/
         pass_filenames: false
@@ -168,6 +168,7 @@ repos:
         description: Validate OpenAPI spec
         entry: make -C service openapi-validate
         language: system
+        files: ^service/
         types: [ yaml ]
         pass_filenames: false
         require_serial: true
