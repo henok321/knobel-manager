@@ -1,2 +1,3 @@
 exclude:
   - app/src/store/api.gen.ts
+  - service/gen/**
