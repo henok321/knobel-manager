@@ -92,9 +92,19 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: service/go.mod
-          cache-dependency-path: service/go.sum
           check-latest: true
-          cache: true
+          cache: false
+
+      # own key: the test job saves setup-go's shared cache first, without the compiled lint tools
+      - name: Cache Go lint tools and analysis
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+            ~/.cache/golangci-lint
+          key: ${{ runner.os }}-go-lint-${{ hashFiles('service/go.sum', 'service/.golangci.yml') }}
+          restore-keys: ${{ runner.os }}-go-lint-
 
       - name: Install pre-commit
         run: pip install pre-commit
