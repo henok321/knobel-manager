@@ -1,0 +1,44 @@
+package audit
+
+import (
+	"context"
+
+	"gorm.io/gorm"
+
+	"github.com/henok321/knobel-manager-service/pkg/entity"
+)
+
+type EventsRepository struct {
+	db *gorm.DB
+}
+
+func NewEventsRepository(db *gorm.DB) *EventsRepository {
+	return &EventsRepository{db}
+}
+
+// ponytail: unbounded history. Fine at tournament size; the (game_id, id DESC) index supports a keyset cursor.
+func (r *EventsRepository) FindByGameID(ctx context.Context, gameID int) ([]entity.AuditEvent, error) {
+	var events []entity.AuditEvent
+
+	if err := r.db.WithContext(ctx).Where("game_id = ?", gameID).Order("id DESC").Find(&events).Error; err != nil {
+		return nil, err
+	}
+
+	return events, nil
+}
+
+func (r *EventsRepository) WasOwner(ctx context.Context, gameID int, sub string) (bool, error) {
+	var action string
+
+	err := r.db.WithContext(ctx).Model(&entity.AuditEvent{}).
+		Select("action").
+		Where("game_id = ? AND table_name = ? AND row_id = ?", gameID, "game_owners", sub).
+		Order("id DESC").
+		Limit(1).
+		Scan(&action).Error
+	if err != nil {
+		return false, err
+	}
+
+	return action != "" && action != "delete", nil
+}

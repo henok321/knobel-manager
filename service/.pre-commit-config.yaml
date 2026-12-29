@@ -1,0 +1,139 @@
+default_stages: [ pre-commit, pre-push ]
+fail_fast: false
+default_language_version:
+  node: system
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: detect-private-key
+      - id: forbid-submodules
+      - id: check-added-large-files
+  - repo: https://github.com/betterleaks/betterleaks
+    rev: v2.0.3
+    hooks:
+      - id: betterleaks
+  - repo: https://github.com/EbodShojaei/bake
+    rev: v1.5.0
+    hooks:
+      - id: mbake-format
+        args: [ "--config", ".bake.toml" ]
+      - id: mbake-validate
+        args: [ "--config", ".bake.toml" ]
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+        name: "Lint GitHub Workflows"
+        files: \.github/workflows/.*\.(yml|yaml)$
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.6.1
+    hooks:
+      - id: sqlfluff-fix
+  - repo: https://github.com/python-openapi/openapi-spec-validator
+    rev: 0.9.0
+    hooks:
+      - id: openapi-spec-validator
+        files: ^openapi/openapi\.ya?ml$
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.14.1-1
+    hooks:
+      - id: shfmt
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.11.1
+    hooks:
+      - id: ansible-lint
+        # the bundle, not ansible-core: the playbook uses ansible.posix and community.general
+        additional_dependencies: [ "ansible==14.2.0" ]
+        always_run: false
+        files: ^deploy/deploy\.yml$
+        args: [ "deploy/deploy.yml" ]
+  - repo: local
+    hooks:
+      - id: caddy-fmt
+        name: caddy fmt
+        language: docker_image
+        entry: caddy:2-alpine caddy fmt --overwrite
+        files: ^deploy/site\.caddy$
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.17.0
+    hooks:
+      - id: hadolint-docker
+        name: Lint Dockerfiles
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        files: \.(md|markdown)$
+        args: [ "--disable=MD013", "--disable=MD033" ]
+
+  - repo: local
+    hooks:
+      - id: govulncheck
+        name: govulncheck
+        stages: [ pre-commit ]
+        description: Check for vulnerabilities in dependencies
+        entry: go
+        args: [ "tool", "govulncheck", "./..." ]
+        language: system
+        types: [ go ]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: golangci-lint-config-verify
+        name: golangci-lint config verify
+        stages: [ pre-commit ]
+        entry: go
+        args: [ "tool", "golangci-lint", "config", "verify" ]
+        language: system
+        files: ^\.golangci\.ya?ml$
+        pass_filenames: false
+      - id: golangci-lint-full
+        name: golangci-lint-full
+        stages: [ pre-commit ]
+        entry: go
+        args: [ "tool", "golangci-lint", "run" ]
+        language: system
+        types: [ go ]
+        pass_filenames: false
+  - repo: local
+    hooks:
+      - id: go-test
+        name: go-test
+        stages: [ pre-push ]
+        description: Run all tests
+        entry: make
+        args: [ "test" ]
+        language: system
+        types: [ go ]
+        require_serial: true
+        pass_filenames: false
+  - repo: local
+    hooks:
+      - id: validate-openapi
+        name: validate-openapi
+        stages: [ pre-push ]
+        description: Validate OpenAPI spec
+        entry: make
+        args: [ "openapi-validate" ]
+        language: system
+        types: [ yaml ]
+        pass_filenames: false
+        require_serial: true

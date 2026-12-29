@@ -1,0 +1,89 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": true,
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "description": "Security fixes skip the release age; no automerge, so a fresh release gets a human look before it deploys",
+    "minimumReleaseAge": null,
+    "automerge": false,
+    "labels": [
+      "security"
+    ]
+  },
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": [
+    "gomod",
+    "dockerfile",
+    "docker-compose",
+    "github-actions",
+    "pre-commit"
+  ],
+  "pre-commit": {
+    "enabled": true
+  },
+  "prCreation": "immediate",
+  "labels": [
+    "dependencies"
+  ],
+  "schedule": [
+    "at any time"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "gomod"
+      ],
+      "postUpdateOptions": [
+        "gomodTidy"
+      ]
+    },
+    {
+      "matchDatasources": [
+        "golang-version"
+      ],
+      "enabled": true
+    },
+    {
+      "description": "Indirect modules are mostly tool deps; bumping them apart from their tools breaks the build. They move with direct deps and tools; security fixes still come as PRs",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "indirect"
+      ],
+      "matchPackageNames": [
+        "!github.com/golangci/golangci-lint/v2",
+        "!github.com/oapi-codegen/oapi-codegen/v2",
+        "!golang.org/x/vuln"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge",
+      "matchFileNames": [
+        "deploy/compose.yaml"
+      ],
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Action digests change almost daily; a release age would reset with every new digest and block automerge forever",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "minimumReleaseAge": null
+    }
+  ]
+}

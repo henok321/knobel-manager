@@ -1,0 +1,231 @@
+name: CI Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      skipChecks:
+        description: 'Skip lint and test checks (⚠️ use with caution!)'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - ".vscode/**"
+      - ".idea/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".gitignore"
+      - ".editorconfig"
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+      - "LICENSE"
+      - ".vscode/**"
+      - ".idea/**"
+      - ".github/ISSUE_TEMPLATE/**"
+      - ".gitignore"
+      - ".editorconfig"
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  GOPROXY: https://proxy.golang.org,direct
+  GOSUMDB: sum.golang.org
+
+jobs:
+  validate-openapi:
+    name: Validate OpenAPI
+    runs-on: ubuntu-latest
+    permissions: { }
+    if: ${{ github.event.inputs.skipChecks != 'true' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: "**/go.sum"
+          check-latest: true
+          cache: true
+
+      - name: Validate OpenAPI generated code
+        run: make openapi-validate
+
+  lint:
+    name: Lint Code
+    runs-on: ubuntu-latest
+    permissions: { }
+    if: ${{ github.event.inputs.skipChecks != 'true' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.14"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '26'
+
+      - name: Cache npm packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: "**/go.sum"
+          check-latest: true
+          cache: true
+
+      - name: Install pre-commit
+        run: pip install pre-commit
+
+      - name: Cache pre-commit environments
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Run pre-commit
+        run: pre-commit run --show-diff-on-failure --color=always --all-files
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+    permissions: { }
+    if: ${{ github.event.inputs.skipChecks != 'true' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: "**/go.sum"
+          check-latest: true
+          cache: true
+
+      - name: Run tests
+        env:
+          TESTCONTAINERS_RYUK_DISABLED: true
+        run: make test
+
+  build:
+    name: Build Docker Image
+    needs: [ validate-openapi, lint, test ]
+    if: |
+      always() &&
+      (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main') &&
+      (github.event.inputs.skipChecks == 'true' || (needs.validate-openapi.result == 'success' && needs.lint.result == 'success' && needs.test.result == 'success'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
+        with:
+          platforms: linux/amd64,linux/arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          platforms: linux/amd64,linux/arm64
+
+  deploy:
+    name: Deploy to Production
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event.inputs.skipChecks != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    environment:
+      name: production
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # the concurrency group serializes deploys but not in commit order: a slow older build
+      # would deploy after a fast newer one and roll production back
+      - name: Check whether this commit is still the tip of main
+        id: tip
+        run: |
+          remote_sha=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$remote_sha" = "$GITHUB_SHA" ]; then
+            echo "current=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "main has moved on to $remote_sha, skipping the deploy of $GITHUB_SHA"
+            echo "current=false" >>"$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Ansible
+        if: steps.tip.outputs.current == 'true'
+        run: pipx install --include-deps ansible==14.2.0
+
+      - name: Provision and deploy
+        if: steps.tip.outputs.current == 'true'
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ vars.VPS_HOST }}
+          HOST_KEY: ${{ vars.VPS_HOST_KEY }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+        run: |
+          # an empty inventory makes ansible-playbook exit 0 without touching anything
+          [ -n "$HOST" ] || { echo "VPS_HOST is not set"; exit 1; }
+          [ -n "$HOST_KEY" ] || { echo "VPS_HOST_KEY is not set: ssh-keyscan -t ed25519 <host>"; exit 1; }
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" >~/.ssh/id && chmod 600 ~/.ssh/id
+          printf '%s\n' "$HOST_KEY" >~/.ssh/known_hosts
+          # the mutable "main" tag can point at an older build that finished later
+          ansible-playbook -i "$HOST," -u root --private-key ~/.ssh/id \
+            -e image_tag="main-${GITHUB_SHA:0:7}" deploy/deploy.yml
