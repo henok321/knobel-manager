@@ -1,6 +1,7 @@
 name: App CI/CD Pipeline
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -11,8 +12,6 @@ on:
       - ".github/workflows/app.yml"
       - ".github/actions/**"
   pull_request:
-    branches:
-      - main
     paths:
       - "app/**"
       - "!app/**/*.md"
@@ -159,6 +158,7 @@ jobs:
           path: app/dist
 
       - name: Authenticate to Google Cloud
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.APP_DEPLOY_ENABLED == 'true') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.APP_GCP_WORKLOAD_IDENTITY_PROVIDER }}
@@ -179,7 +179,7 @@ jobs:
           fi
 
       - name: Deploy to Firebase (Production)
-        if: steps.tip.outputs.current == 'true' && vars.APP_DEPLOY_ENABLED == 'true'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.APP_DEPLOY_ENABLED == 'true' && steps.tip.outputs.current == 'true'
         uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
