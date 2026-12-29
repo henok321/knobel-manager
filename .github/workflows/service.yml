@@ -205,7 +205,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # keeps the token so "git ls-remote origin" below can read main
+        with:
+          persist-credentials: false
 
       # the concurrency group serializes deploys but not in commit order: a slow older build
       # would deploy after a fast newer one and roll production back
