@@ -27,7 +27,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: henok321/knobel-manager-service
+  IMAGE_NAME: henok321/knobel-manager/service
   GOPROXY: https://proxy.golang.org,direct
   GOSUMDB: sum.golang.org
 
