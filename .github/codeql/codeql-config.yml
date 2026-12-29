@@ -15,3 +15,5 @@ paths:
   - service/cmd/**
   - service/pkg/**
   - service/internal/**
+  - .github/workflows/**
+  - .github/actions/**

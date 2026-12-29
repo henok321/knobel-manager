@@ -145,6 +145,9 @@ expected and correct.
 
 ## GitHub secrets and variables
 
+The image `ghcr.io/henok321/knobel-manager-service` predates the monorepo: the package's *Manage Actions access* must
+grant `henok321/knobel-manager` write access, or the build job's push fails with 403.
+
 All live in the GitHub Environment `service-production`. The pipeline maps them to the unprefixed names the playbook
 and the container use (`SERVICE_DB_PASSWORD` → `DB_PASSWORD`, `SERVICE_FIREBASE_SECRET` → `FIREBASE_SECRET`).
 

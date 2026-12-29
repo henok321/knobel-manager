@@ -541,9 +541,10 @@ GitHub Actions workflows in the repo root's `.github/workflows/`:
 
 **On Pull Requests:** Only validation, lint, and test jobs run (build/deploy are skipped)
 
-`app.yml` and `service.yml` both exclude `**/*.md` from their path filters, so **markdown is not linted in CI** —
-markdownlint runs only in pre-commit, which `make setup` installs. An edit made outside a local clone (the GitHub web
-UI) can therefore land a violation that reddens the next unrelated PR's lint job.
+`app.yml` and `service.yml` both exclude `**/*.md` from their path filters, so **a markdown-only change triggers no
+workflow** — its markdownlint runs only in pre-commit, which `make setup` installs (the lint job does lint all markdown
+whenever `service.yml` runs). An edit made outside a local clone (the GitHub web UI) can therefore land a violation that
+reddens the next unrelated PR's lint job.
 
 ### Security and Quality Analysis (CodeQL)
 
