@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import Logo from '../Logo.tsx';
 
-const GITHUB_URL = 'https://github.com/henok321/knobel-manager-app';
+const GITHUB_URL = 'https://github.com/henok321/knobel-manager';
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 
 const Footer = () => {

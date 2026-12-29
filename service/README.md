@@ -109,4 +109,4 @@ make help                    # List all Makefile targets
 
 ## License
 
-Licensed under MIT License (see [LICENSE](LICENSE) file for details).
+Licensed under MIT License (see [LICENSE](../LICENSE) file for details).
