@@ -152,7 +152,7 @@ func setupTestServer(t *testing.T) *httptest.Server {
 		t.Fatal("Could not read swagger.html", err)
 	}
 
-	router := routes.SetupRouter(database, mock.FirebaseAuthMock{}, healthService, "dev", openAPIConfig, swaggerDocs)
+	router := routes.SetupRouter(database, mock.FirebaseAuthMock{}, healthService, "integration-test-sha", openAPIConfig, swaggerDocs)
 
 	server := httptest.NewServer(router)
 	t.Cleanup(server.Close)

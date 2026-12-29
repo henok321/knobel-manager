@@ -59,7 +59,7 @@ func TestHealthCheck(t *testing.T) {
 		var response health.VersionResponse
 		err = json.NewDecoder(resp.Body).Decode(&response)
 		require.NoError(t, err)
-		assert.Equal(t, "dev", response.Commit)
+		assert.Equal(t, "integration-test-sha", response.Commit)
 	})
 
 	t.Run("readiness check pass", func(t *testing.T) {

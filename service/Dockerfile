@@ -2,7 +2,6 @@ FROM --platform=$BUILDPLATFORM golang:1.27-trixie AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
-ARG GIT_SHA=dev
 
 WORKDIR /app
 
@@ -21,6 +20,9 @@ COPY './cmd' './cmd'
 COPY './pkg' './pkg'
 COPY './openapi' './openapi'
 COPY ./Makefile ./Makefile
+
+# Declared here so a new SHA does not bust the go mod download layer above.
+ARG GIT_SHA=dev
 
 RUN --mount=type=cache,id=s/0a561279-1c47-492c-98c8-f862b01d4267-/go/pkg/mod,target=/go/pkg/mod \
     --mount=type=cache,id=s/0a561279-1c47-492c-98c8-f862b01d4267-/root/.cache/go-build,target=/root/.cache/go-build \
