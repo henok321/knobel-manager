@@ -1,0 +1,116 @@
+import { generatedApi } from './api.gen.ts';
+
+const gameTablesTag = (gameId: number) => `game:${gameId}`;
+
+export const api = generatedApi.enhanceEndpoints({
+  endpoints: {
+    getGames: {
+      providesTags: (result) => [
+        { type: 'Game', id: 'LIST' },
+        ...(result?.games ?? []).map((game) => ({
+          type: 'Game' as const,
+          id: game.id,
+        })),
+      ],
+    },
+    getGame: {
+      providesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    getGameTables: {
+      providesTags: (_result, _error, arg) => [
+        { type: 'Tables', id: gameTablesTag(arg.gameId) },
+      ],
+    },
+    getAuditLog: {
+      providesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        { type: 'Tables', id: gameTablesTag(arg.gameId) },
+      ],
+    },
+    createGame: {
+      invalidatesTags: [{ type: 'Game', id: 'LIST' }],
+    },
+    updateGame: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        { type: 'Game', id: 'LIST' },
+      ],
+    },
+    deleteGame: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: 'LIST' },
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    setupGame: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        'Tables',
+      ],
+    },
+    resetGameSetup: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        'Tables',
+      ],
+    },
+    addOwner: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    removeOwner: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    createTeam: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    updateTeam: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        'Tables',
+      ],
+    },
+    deleteTeam: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+      ],
+    },
+    updatePlayer: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Game', id: arg.gameId },
+        'Tables',
+      ],
+    },
+    updateScores: {
+      invalidatesTags: (_result, _error, arg) => [
+        { type: 'Tables', id: gameTablesTag(arg.gameId) },
+      ],
+    },
+  },
+});
+
+export const {
+  useGetGamesQuery,
+  useGetGameQuery,
+  useGetGameTablesQuery,
+  useCreateGameMutation,
+  useUpdateGameMutation,
+  useDeleteGameMutation,
+  useSetupGameMutation,
+  useResetGameSetupMutation,
+  useCreateTeamMutation,
+  useUpdateTeamMutation,
+  useDeleteTeamMutation,
+  useUpdatePlayerMutation,
+  useUpdateScoresMutation,
+  useAddOwnerMutation,
+  useRemoveOwnerMutation,
+  useGetAuditLogQuery,
+} = api;

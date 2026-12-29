@@ -1,0 +1,33 @@
+{
+  "rankings": {
+    "title": "Ranglisten",
+    "total": "Gesamt (Alle Runden)"
+  },
+  "scoreSheets": {
+    "heading": "Runde {{round}} – Tisch {{table}}",
+    "instructions": "Der Tischsieger bekommt 4 Punkte + verbleibende Leben, der Zweitplatzierte bekommt 3 Punkte usw. Sobald das Spiel beendet wurde, gibt der Zweitplatzierte diesen Punktebogen bei der Turnierleitung ab.",
+    "notes": "Notizen",
+    "player": "Spieler",
+    "score": "Punktzahl",
+    "team": "Team",
+    "title": "Punktebögen"
+  },
+  "tablePlan": {
+    "noTables": "Keine Tische für diese Runde zugewiesen",
+    "player": "Spieler",
+    "round": "Runde",
+    "subtitle": "Turnier-Spielpaarungen Übersicht",
+    "table": "Tisch",
+    "team": "Team",
+    "title": "Tischplan"
+  },
+  "teamHandout": {
+    "notAssigned": "Nicht zugewiesen",
+    "player": "Spieler",
+    "round": "Runde",
+    "subtitle": "Vollständiger Turnierplan für alle Teams",
+    "summary": "{{players}} Spieler über {{rounds}} Runden",
+    "table": "Tisch",
+    "title": "Team-Handout"
+  }
+}

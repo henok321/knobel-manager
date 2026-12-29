@@ -1,0 +1,69 @@
+import { Button, Menu } from '@mantine/core';
+import { IconPrinter } from '@tabler/icons-react';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
+
+import type { Game } from '../store/api.gen.ts';
+import { roundSequence } from '../utils/rounds.ts';
+
+interface PrintMenuProps {
+  game: Game;
+}
+
+const PrintMenu = ({ game }: PrintMenuProps) => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  if (game.status === 'setup') {
+    return null;
+  }
+
+  const handlePrintView = (type: string, params?: Record<string, string>) => {
+    const queryParams = new URLSearchParams({ type, ...params });
+    void navigate(`/games/${game.id}/print?${queryParams.toString()}`);
+  };
+
+  return (
+    <Menu shadow="md" width={250}>
+      <Menu.Target>
+        <Button
+          leftSection={<IconPrinter size={16} stroke={1.5} />}
+          size="sm"
+          variant="light"
+        >
+          {t('gameDetail:actions.printView')}
+        </Button>
+      </Menu.Target>
+
+      <Menu.Dropdown>
+        <Menu.Label>{t('gameDetail:printMenu.label')}</Menu.Label>
+        <Menu.Item onClick={() => handlePrintView('tablePlan')}>
+          {t('gameDetail:printMenu.tablePlan')}
+        </Menu.Item>
+        <Menu.Item onClick={() => handlePrintView('scoreSheets')}>
+          {t('gameDetail:printMenu.scoreSheets')}
+        </Menu.Item>
+        <Menu.Item onClick={() => handlePrintView('teamHandouts')}>
+          {t('gameDetail:printMenu.teamHandouts')}
+        </Menu.Item>
+        <Menu.Divider />
+        <Menu.Label>{t('gameDetail:printMenu.rankingsLabel')}</Menu.Label>
+        <Menu.Item onClick={() => handlePrintView('rankings')}>
+          {t('gameDetail:printMenu.rankingsAll')}
+        </Menu.Item>
+        {roundSequence(game.numberOfRounds).map((round) => (
+          <Menu.Item
+            key={round}
+            onClick={() =>
+              handlePrintView('rankings', { round: String(round) })
+            }
+          >
+            {t('gameDetail:printMenu.rankingsRound', { round })}
+          </Menu.Item>
+        ))}
+      </Menu.Dropdown>
+    </Menu>
+  );
+};
+
+export default PrintMenu;

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "ignore": [
+    "src/store/api.gen.ts",
+    "src/store/openapi-config.cjs",
+    "i18next.config.ts"
+  ],
+  "ignoreBinaries": ["firebase"]
+}

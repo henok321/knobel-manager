@@ -1,0 +1,46 @@
+{
+  "activeGamesHeading": "Aktiv & Setup",
+  "card": {
+    "details": {
+      "numberOfRounds": "Runden",
+      "tableSize": "Tischgröße",
+      "teams": "Teams",
+      "teamSize": "Teamgröße"
+    },
+    "gameCreated": "Spiel \"{{name}}\" erfolgreich erstellt",
+    "teamAdded": "Team \"{{name}}\" erfolgreich hinzugefügt"
+  },
+  "confirmDelete": "Bist du sicher, dass du dieses Spiel löschen möchtest?",
+  "createFirstGame": "Erstelle dein erstes Spiel",
+  "createGameButton": "Spiel erstellen",
+  "deleteGame": "Spiel löschen",
+  "form": {
+    "heading": "Spiel erstellen",
+    "label": {
+      "name": "Name",
+      "numberOfRounds": "Anzahl der Runden",
+      "tableSize": "Tischgröße",
+      "teamSize": "Teamgröße"
+    },
+    "submit": "Erstellen"
+  },
+  "heading": "Spiele",
+  "noGames": "Noch keine Spiele vorhanden. Erstelle dein erstes Turnier!",
+  "noResults": "Keine Spiele gefunden, die deiner Suche entsprechen.",
+  "picker": {
+    "superAdmin": "Super Admin",
+    "teams": "Teams"
+  },
+  "search": "Spiele durchsuchen...",
+  "subtitle": "Verwalte alle deine Turniere",
+  "team": {
+    "form": {
+      "heading": "Team erstellen",
+      "label": {
+        "name": "Teamname",
+        "players": "Teammitglieder"
+      },
+      "submit": "Erstellen"
+    }
+  }
+}

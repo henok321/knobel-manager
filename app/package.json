@@ -1,0 +1,65 @@
+{
+  "name": "knobel-manager-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26.0.0 <27.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "local": "vite",
+    "local:remote": "vite --mode production",
+    "api:gen": "rtk-query-codegen-openapi src/store/openapi-config.cjs",
+    "build": "tsc -b && vite build --mode production",
+    "check": "tsc --noEmit && biome ci . && i18next-cli status && i18next-cli lint && i18next-cli extract --ci",
+    "fix": "biome check --write .",
+    "test": "node --test 'src/**/*.test.ts'",
+    "test:e2e": "playwright test",
+    "knip": "knip",
+    "knip:fix": "knip --fix --format",
+    "preview": "vite preview",
+    "prepare": "husky",
+    "clean": "rm -rf node_modules dist",
+    "deploy": "pnpm build && firebase deploy --only hosting"
+  },
+  "lint-staged": {
+    "*": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+  },
+  "dependencies": {
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@mantine/modals": "^9.9.2",
+    "@mantine/notifications": "^9.9.2",
+    "@reduxjs/toolkit": "^2.17.0",
+    "@tabler/icons-react": "^3.62.0",
+    "firebase": "^13.5.1",
+    "i18next": "^27.2.17",
+    "i18next-browser-languagedetector": "^8.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.5",
+    "react-redux": "^9.3.3",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.1.9",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@rolldown/plugin-babel": "^0.3.2",
+    "@rtk-query/codegen-openapi": "^2.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "husky": "^9.1.7",
+    "i18next-cli": "^1.100.0",
+    "knip": "^6.58.0",
+    "lint-staged": "^17.7.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-mkcert": "^2.1.0"
+  }
+}

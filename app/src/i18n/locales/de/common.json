@@ -1,0 +1,73 @@
+{
+  "actions": {
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "error": "Fehler",
+    "errorOccurred": "Ein Fehler ist aufgetreten",
+    "loading": "Lädt...",
+    "save": "Speichern",
+    "success": "Erledigt"
+  },
+  "errorBoundary": {
+    "componentStack": "Komponenten-Stack",
+    "errorDetails": "Fehlerdetails",
+    "goToHomePage": "Zur Startseite",
+    "title": "Etwas ist schiefgelaufen",
+    "tryAgain": "Erneut versuchen",
+    "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten"
+  },
+  "footer": {
+    "copyright": "© 2024–{{year}} • {{author}}",
+    "links": {
+      "github": "Quellcode",
+      "license": "MIT-Lizenz"
+    }
+  },
+  "header": {
+    "heading": "Knobel Manager",
+    "logout": "Abmelden",
+    "nav": {
+      "colorScheme": "Design",
+      "colorSchemes": {
+        "auto": "Auto",
+        "dark": "Dunkel",
+        "light": "Hell"
+      },
+      "games": "Spiele",
+      "language": "Sprache",
+      "languages": {
+        "english": "English",
+        "german": "Deutsch"
+      },
+      "settings": "Einstellungen"
+    }
+  },
+  "login": {
+    "error": {
+      "invalidCredentials": "Ungültige Anmeldedaten",
+      "unknown": "Ein unbekannter Fehler ist aufgetreten"
+    },
+    "fields": {
+      "email": {
+        "label": "E-Mail",
+        "placeholder": "mail@beispiel.de"
+      },
+      "password": {
+        "label": "Passwort",
+        "placeholder": "Dein Passwort"
+      }
+    },
+    "heading": "Anmelden bei Knobel Manager",
+    "submit": "Anmelden"
+  },
+  "rankings": {
+    "noData": "Noch keine Punkte eingetragen",
+    "player": "Spieler",
+    "playerRankings": "Spieler-Rangliste",
+    "rank": "Rang",
+    "showDetails": "Punktedetails für {{name}} anzeigen",
+    "team": "Team",
+    "teamRankings": "Team-Rangliste",
+    "totalScore": "Gesamtpunktzahl"
+  }
+}

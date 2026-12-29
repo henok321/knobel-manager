@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+pnpm-debug.log*
+lerna-debug.log*
+
+# pnpm
+.pnpm-store/
+.pnpm-debug.log
+
+node_modules
+dist
+dist-ssr
+coverage
+*.local
+*.tsbuildinfo
+
+.firebase
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# claude config
+!CLAUDE.md
+/.claude
+.playwright-mcp
+
+# generated files
+src/generated
+
+# vite local cert
+.cert
+
+# playwright
+/playwright-report/
+/playwright/.cache/
+/test-results/
+/blob-report/
+
+# e2e credentials
+.env.e2e

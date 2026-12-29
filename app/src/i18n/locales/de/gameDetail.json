@@ -1,0 +1,152 @@
+{
+  "actions": {
+    "completeGame": "Spiel abschließen",
+    "completeGameConfirmation": "Bist du sicher, dass du dieses Turnier abschließen möchtest? Alle Punkte und Ranglisten werden dauerhaft gesperrt und können nicht geändert werden.",
+    "gameStartedMessage": "Richte die Spielpaarungen im Runden-Tab ein, um zu beginnen",
+    "gameStartedNotification": "Spiel gestartet",
+    "printView": "Druckansicht",
+    "scoreProgress": "Spielfortschritt: {{completed}} von {{total}} Tischen bewertet",
+    "startGame": "Spiel starten",
+    "startGameConfirmation": "Bist du sicher, dass du dieses Turnier starten möchtest? Nach dem Start:",
+    "startGameWarning1": "Du kannst keine weiteren Teams hinzufügen",
+    "startGameWarning2": "Tischzuweisungen werden generiert",
+    "startGameWarning3": "Du kannst mit dem Eintragen der Punkte beginnen"
+  },
+  "administration": {
+    "admins": {
+      "add": "Admin hinzufügen",
+      "added": "Admin hinzugefügt",
+      "description": "Admins können dieses Spiel bearbeiten und Ergebnisse eintragen. Füge einen weiteren Admin über seine E-Mail-Adresse hinzu.",
+      "emailLabel": "E-Mail-Adresse",
+      "emailPlaceholder": "name@example.com",
+      "errorAlreadyAdmin": "Diese Person ist bereits Admin.",
+      "errorGeneric": "Admins konnten nicht aktualisiert werden. Bitte versuche es erneut.",
+      "errorUserNotFound": "Kein Benutzer mit dieser E-Mail-Adresse gefunden.",
+      "remove": "Entfernen",
+      "removeConfirmMessage": "{{email}} als Admin dieses Spiels entfernen?",
+      "removeConfirmTitle": "Admin entfernen",
+      "removed": "Admin entfernt",
+      "title": "Admins",
+      "you": "Du"
+    }
+  },
+  "audit": {
+    "action": "Aktion",
+    "actions": {
+      "delete": "Gelöscht",
+      "insert": "Erstellt",
+      "update": "Geändert"
+    },
+    "actor": "Benutzer",
+    "changes": "Änderungen",
+    "emptyMessage": "Änderungen am Spiel, an Teams, Spielern und Punkten erscheinen hier.",
+    "emptyTitle": "Noch keine Änderungen aufgezeichnet",
+    "entities": {
+      "gameOwners": "Admin",
+      "games": "Spiel",
+      "players": "Spieler",
+      "scores": "Punkte",
+      "teams": "Team"
+    },
+    "entity": "Objekt",
+    "fields": {
+      "name": "Name",
+      "status": "Status"
+    },
+    "round": "Runde {{round}}",
+    "table": "Tisch {{table}}",
+    "time": "Zeitpunkt"
+  },
+  "notFound": "Spiel nicht gefunden",
+  "numberOfRounds": "Anzahl der Runden",
+  "numberOfTablesPerRound": "Tische pro Runde",
+  "numberOfTeams": "Teams",
+  "printMenu": {
+    "label": "Druckoptionen",
+    "rankingsAll": "Alle Runden (Gesamt)",
+    "rankingsLabel": "Ranglisten",
+    "rankingsRound": "Runde {{round}}",
+    "scoreSheets": "Punktebögen (Alle Tische)",
+    "tablePlan": "Tischplan (Alle Runden)",
+    "teamHandouts": "Team-Handouts (Alle Teams)"
+  },
+  "printView": {
+    "back": "Zurück zum Spiel",
+    "invalidType": "Ungültiger Druckansichtstyp",
+    "print": "Drucken"
+  },
+  "rankings": {
+    "detailTitle": "{{player}} · {{team}}",
+    "filterByRound": "Nach Runde filtern",
+    "noScoresInstructions": "Beginne mit der Einrichtung der Spielpaarungen und trage dann Punkte für jeden Tisch ein.",
+    "noScoresMessage": "Ranglisten werden hier angezeigt, sobald du Punkte im Runden-Tab einträgst.",
+    "noScoresYet": "Noch keine Punkte",
+    "scorePerRound": "Punkte pro Runde und Tisch",
+    "totalRanking": "Gesamt (Alle Runden)"
+  },
+  "rounds": {
+    "confirmResetMatchmaking": "Damit wird die Tischverteilung aller Runden verworfen, inklusive der an diesen Tischen eingetragenen Punkte. Die Teams bleiben unverändert und die Spielpaarungen können danach neu berechnet werden.",
+    "editScores": "Punkte bearbeiten",
+    "editScoresTitle": "Punkte bearbeiten - Tisch {{table}}",
+    "enterScores": "Punkte eintragen",
+    "enterScoresTitle": "Punkte eintragen - Tisch {{table}}",
+    "error": "Fehler beim Einrichten der Spielpaarungen. Bitte versuche es erneut.",
+    "generatingTables": "Generiere Tische und Spielpaarungen...",
+    "noSearchResults": "Keine Tische entsprechen deiner Suche.",
+    "noTables": "Keine Tische für diese Runde verfügbar.",
+    "player": "Spieler",
+    "rerunMatchmaking": "Spielpaarungen neu berechnen",
+    "resetMatchmaking": "Spielpaarungen zurücksetzen",
+    "round": "Runde",
+    "saveScores": "Punkte speichern",
+    "score": "Punktzahl",
+    "scorePlaceholder": "0",
+    "scoresEntered": "Punkte eingetragen",
+    "scoresPending": "Ausstehend",
+    "scoresSaved": "Punkte für Tisch {{table}} gespeichert",
+    "searchPlayers": "Nach Spielernamen suchen...",
+    "selectRound": "Runde auswählen",
+    "setupDescription": "Klicke auf den Button unten, um Tische und Spielerzuordnungen für alle Runden zu generieren. Die Spieler werden zufälligen Tischen zugewiesen. Spieler aus dem gleichen Team werden immer unterschiedlichen Tischen zugewiesen.",
+    "setupMatchmaking": "Spielpaarungen einrichten",
+    "setupNotAvailable": "Spielpaarungen nicht verfügbar",
+    "setupNotAvailableDescription": "Spielpaarungen können nur im Setup-Modus eingerichtet werden. Dieses Spiel wurde bereits gestartet oder abgeschlossen.",
+    "setupRequired": "Spielpaarungen müssen eingerichtet werden",
+    "table": "Tisch",
+    "team": "Team"
+  },
+  "status": {
+    "completed": "Abgeschlossen",
+    "in_progress": "Läuft",
+    "setup": "Setup"
+  },
+  "tableSize": "Tischgröße",
+  "tabs": {
+    "administration": "Administration",
+    "audit": "Änderungsprotokoll",
+    "rankings": "Rangliste",
+    "rounds": "Runden",
+    "teams": "Teams"
+  },
+  "teams": {
+    "addTeam": "Team hinzufügen",
+    "cannotAddTeamsAfterStart": "Teams können nach dem Spielstart nicht hinzugefügt werden",
+    "confirmDeleteTeam": "Bist du sicher, dass du dieses Team löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "deleteTeam": "Team löschen",
+    "deleteTeamLabel": "{{team}} löschen",
+    "editTeamDialog": "Team bearbeiten",
+    "editTeamLabel": "{{team}} bearbeiten",
+    "noSearchResults": "Keine Teams entsprechen deiner Suche.",
+    "noTeams": "Noch keine Teams vorhanden. Füge dein erstes Team hinzu, um zu beginnen!",
+    "player": "Spieler",
+    "playerNamePlaceholder": "Spielername eingeben",
+    "players": "Spieler",
+    "resetToChangeTeams": "Die Tische sind bereits verteilt. Wenn du die Spielpaarungen zurücksetzt, wird diese Verteilung verworfen, danach kannst du die Teams ändern und neu berechnen.",
+    "roundColumn": "Runde {{round}}",
+    "searchTeams": "Nach Teamnamen suchen...",
+    "tableCell": "Tisch {{table}}",
+    "tablePerRound": "Tischnummer pro Runde",
+    "teamName": "Teamname",
+    "teamNamePlaceholder": "Teamname eingeben"
+  },
+  "teamSize": "Teamgröße"
+}

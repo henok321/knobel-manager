@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":prHourlyLimit2",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": ["npm", "github-actions"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "prCreation": "immediate",
+  "minimumReleaseAge": "7 days",
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  },
+  "vulnerabilityAlerts": {
+    "description": "Security updates for npm dependencies",
+    "minimumReleaseAge": null,
+    "automerge": false,
+    "labels": ["security", "critical"]
+  },
+  "lockFileMaintenance": {
+    "description": "Weekly lock file maintenance",
+    "enabled": true,
+    "schedule": ["before 6am on wednesday"],
+    "minimumReleaseAge": null,
+    "automerge": false
+  },
+  "packageRules": [
+    {
+      "description": "Automerge non-major updates",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+      "automerge": true
+    },
+    {
+      "description": "NPM Specific: Ensure lockfile integrity",
+      "matchManagers": ["npm"],
+      "postUpdateOptions": ["npmDedupe"]
+    },
+    {
+      "description": "Action digests change almost daily; a release age would reset with every new digest and block automerge forever",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAge": null
+    }
+  ]
+}

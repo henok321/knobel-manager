@@ -1,0 +1,167 @@
+@media print {
+  .print-controls {
+    display: none !important;
+  }
+
+  .print-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  /* Only small table-plan cards should avoid breaking — large content must be allowed to flow */
+  .table-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+  }
+
+  body {
+    color: black;
+    background: white;
+    font-size: 10pt;
+  }
+
+  .print-header {
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+  }
+
+  /* Prevent trailing blank page from last forced break */
+  .print-page-break:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  a {
+    text-decoration: underline;
+    color: black;
+  }
+
+  @page {
+    margin: 0.7cm 1.2cm;
+    size: A4 portrait;
+  }
+
+  h1 {
+    font-size: 16pt !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  h2 {
+    font-size: 12pt !important;
+    margin-bottom: 0.1rem !important;
+  }
+
+  h3 {
+    font-size: 11pt !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10pt !important;
+  }
+
+  /* Compact table cells globally */
+  td,
+  th {
+    padding: 0.1875rem 0.5rem !important;
+  }
+
+  /* Team handouts: each card stays on one page, flows naturally 2-4 per page */
+  .team-handout-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+
+  .team-handout-table td,
+  .team-handout-table th {
+    padding: 0.5rem 0.625rem !important;
+  }
+
+  /* Score sheets: each card stays together, dashed divider between them */
+  .score-sheet-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .score-sheet-divider {
+    border-top: 2px dashed #aaa;
+    margin: 0.6rem 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .score-sheet-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .score-sheet-notes {
+    border-top: 1px solid #dee2e6;
+    padding-top: 0.25rem;
+    min-height: 5rem;
+  }
+}
+
+@media screen {
+  .print-controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--mantine-color-body);
+    border-bottom: 1px solid light-dark(#dee2e6, var(--mantine-color-dark-5));
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18.75rem, 1fr));
+    gap: 1rem;
+  }
+
+  .print-page-break {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .print-page-break:not(:last-child) {
+    border-bottom: 2px dashed #dee2e6;
+  }
+
+  .score-sheet-divider {
+    border-top: 2px dashed #dee2e6;
+    margin: 1.5rem 0;
+  }
+}
+
+.table-card table,
+.score-sheet-card table {
+  table-layout: fixed;
+}
+
+.table-card th:first-child {
+  width: 45%;
+}
+
+.score-sheet-card th:first-child {
+  width: 40%;
+}
+
+.table-card td,
+.score-sheet-card td,
+.team-handout-table td {
+  overflow-wrap: anywhere;
+}

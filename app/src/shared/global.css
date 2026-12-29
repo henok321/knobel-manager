@@ -1,0 +1,32 @@
+:root {
+  font-feature-settings: "tnum", "ss01";
+}
+
+.km-card-interactive {
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.km-card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-card-interactive {
+    animation: none;
+    transition: none;
+  }
+}
+
+.rounds-table tbody tr > td:nth-child(2),
+.rounds-table thead tr > th:nth-child(2) {
+  text-align: center;
+}
+
+.rounds-table tbody tr > td:nth-child(3),
+.rounds-table thead tr > th:nth-child(3) {
+  text-align: right;
+}

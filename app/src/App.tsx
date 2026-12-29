@@ -1,0 +1,59 @@
+import { MantineProvider } from '@mantine/core';
+import { ModalsProvider } from '@mantine/modals';
+import { Notifications } from '@mantine/notifications';
+import { lazy, Suspense } from 'react';
+import { Provider } from 'react-redux';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+
+import { AuthProvider } from './auth/AuthContext.tsx';
+import ProtectedRoute from './auth/ProtectedRoute.tsx';
+import './i18n/i18nConfig.ts';
+import CenterLoader from './shared/CenterLoader.tsx';
+import '@mantine/core/styles.css';
+import '@mantine/notifications/styles.css';
+import './shared/global.css';
+import { ErrorBoundary } from './shared/ErrorBoundary.tsx';
+import store from './store/store.ts';
+import { theme } from './theme.ts';
+
+const Login = lazy(() => import('./pages/Login.tsx'));
+const Games = lazy(() => import('./pages/games/Games/Games.tsx'));
+const GameDetail = lazy(
+  () => import('./pages/games/GameDetail/GameDetail.tsx'),
+);
+const PrintView = lazy(() => import('./pages/games/PrintView.tsx'));
+
+const App = () => (
+  <Provider store={store}>
+    <AuthProvider>
+      <MantineProvider defaultColorScheme="auto" theme={theme}>
+        <ErrorBoundary>
+          <ModalsProvider>
+            <Notifications position="top-right" />
+            <BrowserRouter>
+              <Suspense fallback={<CenterLoader />}>
+                <Routes>
+                  <Route element={<Login />} path="/login" />
+                  <Route element={<ProtectedRoute />}>
+                    <Route
+                      element={<Navigate replace to="/games" />}
+                      path="/"
+                    />
+                    <Route element={<Games />} path="/games" />
+                    <Route element={<GameDetail />} path="/games/:gameId" />
+                    <Route
+                      element={<PrintView />}
+                      path="/games/:gameId/print"
+                    />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </ModalsProvider>
+        </ErrorBoundary>
+      </MantineProvider>
+    </AuthProvider>
+  </Provider>
+);
+
+export default App;
