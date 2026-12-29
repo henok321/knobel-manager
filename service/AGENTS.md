@@ -519,7 +519,7 @@ GitHub Actions workflows in the repo root's `.github/workflows/`:
 
 1. **Build** - Triggers after all validations pass, and only when the repo variable `SERVICE_DEPLOY_ENABLED` is `true`:
 
-- Builds multi-arch Docker image (amd64/arm64)
+- Builds the Docker image for `linux/amd64` (the VPS is x86)
 - Pushes to GitHub Container Registry (`ghcr.io`)
 
 1. **Deploy** - Only from `main` and only when `SERVICE_DEPLOY_ENABLED` is `true`, tracked via the GitHub Environment
