@@ -10,6 +10,9 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/health/ready` }),
     }),
+    getVersion: build.query<GetVersionApiResponse, GetVersionApiArg>({
+      query: () => ({ url: `/version` }),
+    }),
     getGames: build.query<GetGamesApiResponse, GetGamesApiArg>({
       query: () => ({ url: `/games` }),
     }),
@@ -137,6 +140,9 @@ export type LivenessCheckApiArg = void;
 export type ReadinessCheckApiResponse =
   /** status 200 Service is ready to serve traffic (status "pass") */ HealthCheckDetailedResponse;
 export type ReadinessCheckApiArg = void;
+export type GetVersionApiResponse =
+  /** status 200 Running version */ VersionResponse;
+export type GetVersionApiArg = void;
 export type GetGamesApiResponse =
   /** status 200 Games list (can be empty) */ GamesResponse;
 export type GetGamesApiArg = void;
@@ -255,6 +261,10 @@ export type HealthCheckDetailedResponse = {
       message?: string;
     };
   };
+};
+export type VersionResponse = {
+  /** Git commit SHA the running binary was built from; `dev` for local builds */
+  commit: string;
 };
 export type GameStatus = "setup" | "in_progress" | "completed";
 export type GameOwner = {
@@ -382,6 +392,7 @@ export type AuditResponse = {
 export const {
   useLivenessCheckQuery,
   useReadinessCheckQuery,
+  useGetVersionQuery,
   useGetGamesQuery,
   useCreateGameMutation,
   useGetGameQuery,
