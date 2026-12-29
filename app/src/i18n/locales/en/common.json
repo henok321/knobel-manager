@@ -21,6 +21,10 @@
     "links": {
       "github": "Source Code",
       "license": "MIT License"
+    },
+    "version": {
+      "api": "API",
+      "app": "App"
     }
   },
   "header": {

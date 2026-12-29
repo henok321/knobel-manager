@@ -160,7 +160,7 @@ The system uses:
 - **Authentication**: Firebase JWT tokens validated on each request
 - **Deployment**: GitHub Actions CI/CD pipeline
 - **Monitoring**: Prometheus metrics at `:9090/metrics`, health endpoints at `:8080/health/live` (liveness) and
-  `:8080/health/ready` (readiness)
+  `:8080/health/ready` (readiness), and `:8080/version` (deployed commit)
 
 ### Code Organization
 

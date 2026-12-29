@@ -43,6 +43,25 @@ func TestHealthCheck(t *testing.T) {
 		assert.Equal(t, "pass", response.Status)
 	})
 
+	t.Run("version returns the built commit", func(t *testing.T) {
+		setupTestDatabase(t)
+
+		server := setupTestServer(t)
+
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+"/version", nil)
+		require.NoError(t, err)
+		resp, err := http.DefaultClient.Do(req)
+		require.NoError(t, err)
+		defer resp.Body.Close()
+
+		assert.Equal(t, http.StatusOK, resp.StatusCode, "Expected status code 200")
+
+		var response health.VersionResponse
+		err = json.NewDecoder(resp.Body).Decode(&response)
+		require.NoError(t, err)
+		assert.Equal(t, "integration-test-sha", response.Commit)
+	})
+
 	t.Run("readiness check pass", func(t *testing.T) {
 		dbConn := setupTestDatabase(t)
 

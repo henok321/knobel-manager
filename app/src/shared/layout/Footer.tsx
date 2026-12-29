@@ -1,14 +1,39 @@
-import { ActionIcon, Container, Group, Text, Tooltip } from '@mantine/core';
+import {
+  ActionIcon,
+  Anchor,
+  Container,
+  Group,
+  Text,
+  Tooltip,
+} from '@mantine/core';
 import { IconBrandGithub, IconLicense } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
+import { useGetVersionQuery } from '../../store/api.ts';
 import Logo from '../Logo.tsx';
 
 const GITHUB_URL = 'https://github.com/henok321/knobel-manager';
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
+const APP_COMMIT = import.meta.env.VITE_COMMIT_SHA || 'dev';
+
+const CommitLink = ({ commit }: { commit?: string }) => {
+  if (!commit) return '–';
+  if (commit === 'dev') return commit;
+  return (
+    <Anchor
+      c="inherit"
+      href={`${GITHUB_URL}/commit/${commit}`}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {commit.slice(0, 7)}
+    </Anchor>
+  );
+};
 
 const Footer = () => {
   const { t } = useTranslation();
+  const { data: apiVersion } = useGetVersionQuery();
 
   return (
     <Container
@@ -36,6 +61,15 @@ const Footer = () => {
         </Group>
 
         <Group gap="xs">
+          <Text
+            c="light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1))"
+            size="xs"
+          >
+            {t('common:footer.version.app')} <CommitLink commit={APP_COMMIT} />
+            {' · '}
+            {t('common:footer.version.api')}{' '}
+            <CommitLink commit={apiVersion?.commit} />
+          </Text>
           <Tooltip label={t('common:footer.links.github')}>
             <ActionIcon
               aria-label={t('common:footer.links.github')}

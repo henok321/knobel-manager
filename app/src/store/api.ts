@@ -113,4 +113,5 @@ export const {
   useAddOwnerMutation,
   useRemoveOwnerMutation,
   useGetAuditLogQuery,
+  useGetVersionQuery,
 } = api;

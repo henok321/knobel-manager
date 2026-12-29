@@ -118,6 +118,9 @@ jobs:
         uses: ./.github/actions/setup-project
 
       - name: Build
+        env:
+          # on PRs github.sha is the temporary merge commit, not the PR head
+          VITE_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: pnpm build
 
       - name: Upload build artifact

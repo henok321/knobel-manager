@@ -43,6 +43,20 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthCheckDetailedResponse'
+  /version:
+    get:
+      operationId: getVersion
+      tags: [ Health ]
+      summary: Deployed commit
+      description: Returns the Git commit SHA the running binary was built from.
+      security: [ ]
+      responses:
+        '200':
+          description: Running version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResponse'
   /games:
     get:
       operationId: getGames
@@ -944,6 +958,14 @@ components:
             database:
               status: pass
       required: [ status ]
+    VersionResponse:
+      type: object
+      properties:
+        commit:
+          type: string
+          description: "Git commit SHA the running binary was built from; `dev` for local builds"
+          example: abc123
+      required: [ commit ]
     GamesResponse:
       type: object
       properties:

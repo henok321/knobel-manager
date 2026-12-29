@@ -48,7 +48,7 @@ func serveBytes(contentType string, body []byte) http.HandlerFunc {
 	}
 }
 
-func SetupRouter(database *gorm.DB, authClient middleware.FirebaseAuth, healthService *healthpkg.Service, openAPIConfig, swaggerDocs []byte) *http.ServeMux {
+func SetupRouter(database *gorm.DB, authClient middleware.FirebaseAuth, healthService *healthpkg.Service, commit string, openAPIConfig, swaggerDocs []byte) *http.ServeMux {
 	public := func(csp string) func(http.Handler) http.Handler {
 		return chain(
 			middleware.SecurityHeaders(csp),
@@ -70,7 +70,7 @@ func SetupRouter(database *gorm.DB, authClient middleware.FirebaseAuth, healthSe
 	teamService := team.NewTeamsService(gameService)
 	auditService := audit.NewEventsService(audit.NewEventsRepository(database), game.NewGamesRepository(database))
 
-	healthHandler := handlers.NewHealthHandler(healthService)
+	healthHandler := handlers.NewHealthHandler(healthService, commit)
 	gamesHandler := handlers.NewGamesHandler(gameService, authClient)
 	playersHandler := handlers.NewPlayersHandler(playerService)
 	tablesHandler := handlers.NewTablesHandler(gameService, tableService)
