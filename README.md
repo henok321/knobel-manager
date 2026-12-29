@@ -1,5 +1,10 @@
 # Knobel Manager
 
+[![App CI](https://github.com/henok321/knobel-manager/actions/workflows/app.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/app.yml)
+[![Service CI](https://github.com/henok321/knobel-manager/actions/workflows/service.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/service.yml)
+[![CodeQL](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml)
+[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager)
+
 Tournament manager for the dice game "Knobeln" (aka "Schocken"): a React web app and a Go REST API in one repository.
 
 ## Layout

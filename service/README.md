@@ -1,8 +1,6 @@
 # Knobel Manager Service
 
 [![Service CI](https://github.com/henok321/knobel-manager/actions/workflows/service.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/service.yml)
-[![CodeQL Advanced](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml)
-[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager)
 
 ## Overview
 

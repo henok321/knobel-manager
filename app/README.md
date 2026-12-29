@@ -1,8 +1,6 @@
 # Knobel Manager App
 
 [![App CI](https://github.com/henok321/knobel-manager/actions/workflows/app.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/app.yml)
-[![CodeQL](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/codeql.yml)
-[![CodeFactor](https://www.codefactor.io/repository/github/henok321/knobel-manager/badge)](https://www.codefactor.io/repository/github/henok321/knobel-manager)
 
 Tournament manager for the dice game "Knobeln" (aka "Schocken"). React 19 + TypeScript + Redux Toolkit + Mantine UI
 
