@@ -14,7 +14,9 @@
     "pre-commit"
   ],
   "labels": ["dependencies"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prCreation": "immediate",
   "schedule": ["at any time"],
   "osvVulnerabilityAlerts": true,
