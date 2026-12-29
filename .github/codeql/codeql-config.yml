@@ -1,0 +1,17 @@
+name: "CodeQL Config"
+
+paths-ignore:
+  - service/gen/**
+  - service/vendor/**
+  - service/integrationtests/**
+  - service/db_migration/**
+  - 'service/**/*_test.go'
+
+queries:
+  - uses: security-and-quality
+
+paths:
+  - service/api/**
+  - service/cmd/**
+  - service/pkg/**
+  - service/internal/**

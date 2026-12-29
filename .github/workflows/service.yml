@@ -11,31 +11,29 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "**/*.md"
-      - "LICENSE"
-      - ".vscode/**"
-      - ".idea/**"
-      - ".github/ISSUE_TEMPLATE/**"
-      - ".gitignore"
-      - ".editorconfig"
+    paths:
+      - "service/**"
+      - "!service/**/*.md"
+      - ".github/workflows/service.yml"
+      - ".pre-commit-config.yaml"
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - "**/*.md"
-      - "LICENSE"
-      - ".vscode/**"
-      - ".idea/**"
-      - ".github/ISSUE_TEMPLATE/**"
-      - ".gitignore"
-      - ".editorconfig"
+    paths:
+      - "service/**"
+      - "!service/**/*.md"
+      - ".github/workflows/service.yml"
+      - ".pre-commit-config.yaml"
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}
+  IMAGE_NAME: henok321/knobel-manager-service
   GOPROXY: https://proxy.golang.org,direct
   GOSUMDB: sum.golang.org
+
+defaults:
+  run:
+    working-directory: service
 
 jobs:
   validate-openapi:
@@ -46,12 +44,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version-file: go.mod
-          cache-dependency-path: "**/go.sum"
+          go-version-file: service/go.mod
+          cache-dependency-path: service/go.sum
           check-latest: true
           cache: true
 
@@ -63,9 +63,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { }
     if: ${{ github.event.inputs.skipChecks != 'true' }}
+    defaults:
+      run:
+        working-directory: .
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -86,8 +91,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version-file: go.mod
-          cache-dependency-path: "**/go.sum"
+          go-version-file: service/go.mod
+          cache-dependency-path: service/go.sum
           check-latest: true
           cache: true
 
@@ -101,6 +106,8 @@ jobs:
           key: pre-commit-|${{ env.pythonLocation }}|${{ hashFiles('.pre-commit-config.yaml') }}
 
       - name: Run pre-commit
+        env:
+          SKIP: app-biome,app-check
         run: pre-commit run --show-diff-on-failure --color=always --all-files
 
   test:
@@ -111,12 +118,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version-file: go.mod
-          cache-dependency-path: "**/go.sum"
+          go-version-file: service/go.mod
+          cache-dependency-path: service/go.sum
           check-latest: true
           cache: true
 
@@ -131,6 +140,7 @@ jobs:
     if: |
       always() &&
       (github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main') &&
+      vars.SERVICE_DEPLOY_ENABLED == 'true' &&
       (github.event.inputs.skipChecks == 'true' || (needs.validate-openapi.result == 'success' && needs.lint.result == 'success' && needs.test.result == 'success'))
     runs-on: ubuntu-latest
     permissions:
@@ -140,6 +150,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
@@ -169,7 +181,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
-          context: .
+          context: service
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -180,12 +192,12 @@ jobs:
   deploy:
     name: Deploy to Production
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event.inputs.skipChecks != 'true'
+    if: github.ref == 'refs/heads/main' && github.event.inputs.skipChecks != 'true' && vars.SERVICE_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     environment:
-      name: production
+      name: service-production
     concurrency:
       group: production-deployment
       cancel-in-progress: false
@@ -193,6 +205,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        # keeps the token so "git ls-remote origin" below can read main
 
       # the concurrency group serializes deploys but not in commit order: a slow older build
       # would deploy after a fast newer one and roll production back
