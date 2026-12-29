@@ -188,6 +188,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           platforms: linux/amd64,linux/arm64
+          build-args: GIT_SHA=${{ github.sha }}
 
   deploy:
     name: Deploy to Production
@@ -243,3 +244,20 @@ jobs:
           # the mutable "main" tag can point at an older build that finished later
           ansible-playbook -i "$HOST," -u root --private-key ~/.ssh/id \
             -e image_tag="main-${GITHUB_SHA:0:7}" deploy/deploy.yml
+
+      - name: Verify deployed version
+        if: steps.tip.outputs.current == 'true'
+        env:
+          API_URL: ${{ vars.SERVICE_API_URL }}
+        run: |
+          [ -n "$API_URL" ] || { echo "::error::SERVICE_API_URL is not set"; exit 1; }
+          for _ in $(seq 1 24); do
+            actual=$(curl -fsS --max-time 5 "$API_URL/version" | jq -r .commit 2>/dev/null || true)
+            if [ "$actual" = "$GITHUB_SHA" ]; then
+              echo "Deployed commit verified: $actual"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Deployed commit mismatch: expected $GITHUB_SHA, got '${actual:-no response}'"
+          exit 1
