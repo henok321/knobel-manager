@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(git rev-parse --show-toplevel)/service"
+# git hooks in a worktree export GIT_DIR, which makes git treat the current directory as the repo root
+unset GIT_DIR GIT_WORK_TREE
+cd "$(dirname "$0")/.."
 
 echo "Regenerating code from openapi/openapi.yaml..."
 rm -rf ./gen
