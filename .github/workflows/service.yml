@@ -14,7 +14,7 @@ on:
     paths:
       - "service/**"
       - "!service/**/*.md"
-      - ".github/**"
+      - ".github/workflows/service.yml"
       - ".pre-commit-config.yaml"
   pull_request:
     branches:
@@ -22,14 +22,12 @@ on:
     paths:
       - "service/**"
       - "!service/**/*.md"
-      - ".github/**"
+      - ".github/workflows/service.yml"
       - ".pre-commit-config.yaml"
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: henok321/knobel-manager/service
-  GOPROXY: https://proxy.golang.org,direct
-  GOSUMDB: sum.golang.org
 
 defaults:
   run:
@@ -80,7 +78,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: '26'
+          node-version-file: app/.nvmrc
 
       - name: Cache npm packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6

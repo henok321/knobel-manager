@@ -2,9 +2,7 @@ name: "CodeQL Config"
 
 paths-ignore:
   - service/gen/**
-  - service/vendor/**
   - service/integrationtests/**
-  - service/db_migration/**
   - 'service/**/*_test.go'
 
 queries:
@@ -14,6 +12,5 @@ paths:
   - service/api/**
   - service/cmd/**
   - service/pkg/**
-  - service/internal/**
   - .github/workflows/**
   - .github/actions/**

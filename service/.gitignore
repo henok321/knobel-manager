@@ -17,7 +17,6 @@ go.work.sum
 .ansible-env
 
 # JetBrains
-./idea
 *.iml
 
 # VSCode
@@ -29,10 +28,3 @@ firebaseServiceAccount.json
 
 # Air Verse tmp folder
 /tmp
-
-# claude config
-!CLAUDE.md
-/.claude
-
-# ansible collection cache
-.ansible/

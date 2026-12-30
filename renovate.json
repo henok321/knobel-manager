@@ -37,9 +37,9 @@
   },
   "packageRules": [
     {
-      "description": "NPM Specific: Ensure lockfile integrity",
+      "description": "Dedupe the pnpm lockfile after updates",
       "matchManagers": ["npm"],
-      "postUpdateOptions": ["npmDedupe"]
+      "postUpdateOptions": ["pnpmDedupe"]
     },
     {
       "description": "App dependencies wait 7 days before an update PR",
@@ -106,8 +106,8 @@
       "automerge": true
     },
     {
-      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge",
-      "matchFileNames": ["service/deploy/compose.yaml"],
+      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge; local dev stays on the same major",
+      "matchFileNames": ["service/deploy/compose.yaml", "service/docker-compose.yml"],
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
       "enabled": false

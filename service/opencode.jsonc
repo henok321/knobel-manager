@@ -9,10 +9,4 @@
       },
     },
   },
-  "references": {
-    "app": {
-      "path": "../app",
-      "description": "React frontend consuming this API; check it when changing endpoints, schemas or response shapes",
-    },
-  },
 }
