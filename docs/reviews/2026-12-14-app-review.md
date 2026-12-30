@@ -177,5 +177,5 @@ a `biome-ignore` that Biome now reports as unused.
 
 ## Branches
 
-`refactor/id-rename`, `e2e-mobile-project` and `mobile-view-fixes` were already squash-merged into `main` (#742,
-#779, #780) and have been deleted.
+`refactor/id-rename`, `e2e-mobile-project` and `mobile-view-fixes` were already squash-merged into `main`
+(#742, #779, #780) and have been deleted.

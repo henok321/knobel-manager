@@ -28,6 +28,7 @@ Hooks live once in the root `.pre-commit-config.yaml`; `make -C service setup` i
 `pre-commit run --all-files` before committing (app hooks need `app/node_modules`). The heavier checks (`pnpm check`,
 `make -C service test`, `openapi-validate`) only run on the push stage: `pre-commit run --all-files --hook-stage pre-push`.
 Root markdownlint skips `app/` and `docs/superpowers/`.
+Workflows ignore `*.md` changes, so a markdown-only change runs no CI; markdownlint catches it only in the local hook.
 
 `app.yml` also triggers on `service/openapi/**`, so spec changes run app CI too. Live deploys are gated by
 `APP_DEPLOY_ENABLED` / `SERVICE_DEPLOY_ENABLED`, see `README.md`.

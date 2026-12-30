@@ -21,17 +21,12 @@ coverage
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
-.idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# claude config
-!CLAUDE.md
-/.claude
 .playwright-mcp
 
 # generated files

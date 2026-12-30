@@ -37,9 +37,9 @@
   },
   "packageRules": [
     {
-      "description": "NPM Specific: Ensure lockfile integrity",
+      "description": "Dedupe the pnpm lockfile after updates",
       "matchManagers": ["npm"],
-      "postUpdateOptions": ["npmDedupe"]
+      "postUpdateOptions": ["pnpmDedupe"]
     },
     {
       "description": "App dependencies wait 7 days before an update PR",

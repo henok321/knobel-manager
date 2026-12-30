@@ -7,10 +7,6 @@ WORKDIR /app
 
 COPY go.mod go.sum ./
 
-ENV GO111MODULE=on \
-    GOPROXY=https://proxy.golang.org,direct \
-    GOSUMDB=sum.golang.org
-
 RUN --mount=type=cache,id=s/0a561279-1c47-492c-98c8-f862b01d4267-/go/pkg/mod,target=/go/pkg/mod \
     go mod download
 

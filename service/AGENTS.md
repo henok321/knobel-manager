@@ -69,18 +69,14 @@ repo root, including the app hooks — those need `app/node_modules` (`cd app &&
 needed. Going through the pre-commit hook instead would need two invocations, because pre-commit fails a hook that
 modified files even when the tool exited 0.
 
-The directive adds ~185 indirect requires, but they are **not** in the build: nothing links them into the binary, and
-govulncheck does not flag them. Measured cost is ~49 MiB of extra `go mod download` on a cold cache — the Dockerfile's
-`go mod download` and the `setup-go` cache — which Docker layer caching amortises because `go.mod` rarely changes.
-
 golangci-lint is installed **once**, via the `go tool` directive: `make lint` and the pre-commit hooks
 (`golangci-lint-config-verify`, `golangci-lint-full`, both `language: system` calling `go tool golangci-lint`) share the
-same binary, built with the toolchain `go.mod` requires. The hook rev pin that used to drift against this directive
-(go.mod v2.12.2 against the hook's v2.13.2) is gone — bump the version only here, in one place.
+same binary, built with the toolchain `go.mod` requires. Bump its version only in `go.mod`. The editor is the exception:
+`.vscode/settings.json` uses the `golangci-lint` on `PATH`.
 
-The editor path is separate again: `.vscode/settings.json` sets `go.lintTool`/`customFormatter` to `golangci-lint`,
-which the Go extension resolves from `PATH` (Homebrew), never through `go tool`. So the binary exists twice over —
-PATH for the editor, and the `go tool` directive the hooks and `make lint` share.
+The directive adds ~185 indirect requires, but they are **not** in the build: nothing links them into the binary, and
+govulncheck does not flag them. Measured cost is ~49 MiB of extra `go mod download` on a cold cache, which Docker layer
+caching amortises because `go.mod` rarely changes.
 
 `.bake.toml` holds only settings that differ from mbake's defaults. `ensure_final_newline` is not optional despite
 looking redundant with the `end-of-file-fixer` hook: mbake strips the final newline at its default, that hook re-adds
@@ -360,10 +356,8 @@ Scores can only be written while the game is `in_progress` (`apperror.ErrGameNot
 the rewind rule airtight: a game in `setup` cannot have scores, so `DELETE /setup` cannot destroy any.
 
 A round's status is **derived, never stored** (`entity.RoundStatus`): `setup` while the game has not started,
-`completed` once every seat at every table of that round is scored, `in_progress` otherwise. The `rounds.status`
-column was dropped in `db_migration/0012_drop_round_status.sql` — nothing ever transitioned it, so it was written once
-and then lied for the rest of the tournament (the application never set it at all, which served `status: ""`, outside
-the `RoundStatus` enum the spec declares).
+`completed` once every seat at every table of that round is scored, `in_progress` otherwise. There is no
+`rounds.status` column (dropped in `db_migration/0012_drop_round_status.sql`).
 
 `teamSize`, `tableSize` and `numberOfRounds` are frozen once the tables are assigned — the same guard as for teams and
 players. A game that goes `in_progress` advertising `tableSize: 2` while its tables seat four breaks every score
@@ -442,7 +436,8 @@ write, so no trigger fires.
 
 Reads go through the normal layering: `GET /games/{gameID}/audit` → `AuditHandler` → `audit.EventsService` (ownership
 check) → `audit.EventsRepository`. The design rationale, including the rejected alternatives, is in
-`docs/superpowers/specs/2026-08-29-audit-log-design.md`.
+[`docs/superpowers/specs/2026-08-29-audit-log-design.md`](../docs/superpowers/specs/2026-08-29-audit-log-design.md)
+at the repo root.
 
 Authorization is in two halves because `audit_events.game_id` has no foreign key and a game's trail deliberately
 outlives the game. While the game exists, `game_owners` decides. Once it is gone, the trail authorizes itself against
@@ -500,11 +495,7 @@ Required in `.env`:
 
 ## CI/CD
 
-GitHub Actions workflows in the repo root's `.github/workflows/`:
-
-- **app.yml** - App and API client CI/CD; runs on `app/**` and `service/openapi/**` changes
-- **service.yml** - This service's CI/CD pipeline (lint → test → build → deploy); runs on `service/**` changes
-- **codeql.yml** - Security and code quality analysis (CodeQL)
+Workflows live in the repo root's `.github/workflows/`; the overview is in the root `README.md`.
 
 ### Deployment Pipeline
 
@@ -541,16 +532,11 @@ GitHub Actions workflows in the repo root's `.github/workflows/`:
 
 **On Pull Requests:** Only validation, lint, and test jobs run (build/deploy are skipped)
 
-`app.yml` and `service.yml` both exclude `**/*.md` from their path filters, so **a markdown-only change triggers no
-workflow** — its markdownlint runs only in pre-commit, which `make setup` installs (the lint job does lint all markdown
-whenever `service.yml` runs). An edit made outside a local clone (the GitHub web UI) can therefore land a violation that
-reddens the next unrelated PR's lint job.
-
 ### Security and Quality Analysis (CodeQL)
 
 - Runs on push to main and PRs for `service/**` and `.github/**` changes, and weekly (Thursday 01:44 UTC)
 - Analyzes Go code and GitHub Actions workflows
-- Excludes generated code (`gen/`), vendor, tests, migrations
+- Excludes generated code (`gen/`) and tests
 - Results: [GitHub Security](https://github.com/henok321/knobel-manager/security)
 - `govulncheck` runs in pre-commit hooks for dependency CVE scanning
 
@@ -579,8 +565,6 @@ All in the GitHub Environment `service-production`, prefixed `SERVICE_` so they 
 - **Secrets:** `SERVICE_VPS_SSH_KEY` (private key for `root`), `SERVICE_DB_PASSWORD` and `SERVICE_FIREBASE_SECRET`
   (mapped to `DB_PASSWORD`/`FIREBASE_SECRET` and rendered into `/srv/knobel-manager/.env` by the playbook)
 
-`ACME_EMAIL` moved to the homelab repo along with Caddy.
-
 `SERVICE_DB_PASSWORD` must match the password already stored in the `db-data` volume: Postgres ignores
 `POSTGRES_PASSWORD` on an initialised data directory, so changing the secret alone leaves the app unable to authenticate
 and the deploy red. `ALTER USER` first, then the secret — see `DEPLOYMENT.md`. It also has to survive Compose
@@ -600,10 +584,7 @@ made.
 
 ## Code Review Standards
 
-This section is the only copy. `.github/copilot-instructions.md` used to restate it and drifted: it documented
-`apperror.ToHTTPStatus()` and `apperror.NotFoundError` (neither exists — see `pkg/apperror/error.go`), reversible
-migrations (they are Up-only), a middleware chain missing `SecurityHeaders`, and a worked example using `uuid.UUID`
-game IDs. It was deleted rather than re-synced. Keep review standards here.
+This section is the only copy of the review standards; don't restate them elsewhere.
 
 ### Review Philosophy
 
