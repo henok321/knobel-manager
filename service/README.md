@@ -2,44 +2,15 @@
 
 [![Service CI](https://github.com/henok321/knobel-manager/actions/workflows/service.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/service.yml)
 
-## Overview
+REST API of Knobel Manager. Architecture, prerequisites and the API contract are in the [root README](../README.md).
 
-REST API service for the dice game "Knobeln" (aka "Schocken") tournament manager. Built with Go, OpenAPI-first design,
-PostgreSQL, and Firebase JWT authentication.
-
-**Client app**: [app/](../app)
-
-## Architecture
-
-```mermaid
-graph TB
-    Client[Client App<br/>React Frontend]
-    API[Knobel Manager Service<br/>Go REST Service<br/>:8080]
-    DB[(PostgreSQL<br/>Database)]
-    Firebase[Firebase Auth<br/>JWT Validation]
-    Metrics[Prometheus<br/>Metrics<br/>:9090]
-    Client -->|HTTP + JWT Bearer Token| API
-    Client -.->|Authenticate| Firebase
-    API -->|Validate JWT| Firebase
-    API -->|SQL Queries| DB
-    API -->|Export Metrics| Metrics
-```
-
-The system uses a client-server model:
+## Design
 
 - **OpenAPI-First**: Server interfaces generated from `openapi/openapi.yaml` using `oapi-codegen`
 - **Database**: PostgreSQL with GORM, migrations via `goose`
 - **Authentication**: Firebase JWT tokens validated on each request
-- **Deployment**: GitHub Actions CI/CD pipeline
 - **Monitoring**: Prometheus metrics at `:9090/metrics`, health endpoints at `:8080/health/live` (liveness) and
   `:8080/health/ready` (readiness); `/version` returns the deployed commit and CI verifies it after each deploy
-
-## Prerequisites
-
-- [Go](https://go.dev/doc/install)
-- [Docker](https://docs.docker.com/get-docker/)
-- [pre-commit](https://pre-commit.com/) (`pip install pre-commit`)
-- Firebase service account credentials (see Setup)
 
 ## Setup
 
@@ -104,7 +75,3 @@ make update                  # Update Go modules
 make clean                   # Remove build artifacts
 make help                    # List all Makefile targets
 ```
-
-## License
-
-Licensed under MIT License (see [LICENSE](../LICENSE) file for details).

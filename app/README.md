@@ -2,19 +2,7 @@
 
 [![App CI](https://github.com/henok321/knobel-manager/actions/workflows/app.yml/badge.svg)](https://github.com/henok321/knobel-manager/actions/workflows/app.yml)
 
-Tournament manager for the dice game "Knobeln" (aka "Schocken"). React 19 + TypeScript + Redux Toolkit + Mantine UI
-
-**Backend service**: [service/](../service)
-
-## Architecture
-
-```mermaid
-graph LR
-    Web-App[Web App] -->|Credentials| Auth[Firebase Auth]
-    Auth -->|JWT Token| Web-App
-    Web-App -->|HTTP API| Backend[Knobel Manager Service]
-    Backend -->|Validate token| Auth
-```
+Web frontend of Knobel Manager. Architecture, prerequisites and the API contract are in the [root README](../README.md).
 
 ## Software Stack
 
@@ -30,7 +18,6 @@ graph LR
 
 ```bash
 nvm install && nvm use
-npm install -g corepack && corepack enable  # Node 26+ no longer bundles corepack
 pnpm install
 ```
 
@@ -38,7 +25,7 @@ pnpm install
 
 ```bash
 pnpm local         # Dev server, /api → localhost:8080 (requires a local backend)
-pnpm local:remote  # Dev server, /api → the deployed API (VITE_API_URL)
+pnpm local:remote  # Dev server, /api → the production API: everything you do writes real data
 ```
 
 ## Build & Deploy
@@ -69,12 +56,9 @@ pnpm exec i18next-cli status de --hide-translated  # Show missing keys per names
 
 ## Maintenance
 
+Renovate keeps dependencies up to date.
+
 ```bash
-pnpm up -i                          # Update dependencies interactively
-pnpm dlx npm-check-updates -u -i   # Alternative updater
-pnpm clean                          # Remove node_modules and dist
+pnpm up -i   # Update dependencies interactively
+pnpm clean   # Remove node_modules and dist
 ```
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
