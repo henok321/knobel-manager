@@ -30,5 +30,7 @@ Hooks live once in the root `.pre-commit-config.yaml`; `make -C service setup` i
 Root markdownlint skips `app/` and `docs/superpowers/`.
 Workflows ignore `*.md` changes, so a markdown-only change runs no CI; markdownlint catches it only in the local hook.
 
-`app.yml` also triggers on `service/openapi/**`, so spec changes run app CI too. Live deploys are gated by
+`app.yml` also triggers on `service/openapi/**`, so spec changes run app CI too. `service.yml` triggers only on its own
+workflow file under `.github/`, so a change to `app.yml` alone does not redeploy the service (and actionlint checks it
+only in the local hook). Live deploys are gated by
 `APP_DEPLOY_ENABLED` / `SERVICE_DEPLOY_ENABLED`, see `README.md`.

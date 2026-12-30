@@ -16,7 +16,6 @@ repos:
       - id: check-case-conflict
         files: ^(service/|\.github/|[^/]+$)
       - id: check-merge-conflict
-        files: ^(service/|\.github/|[^/]+$)
       - id: check-symlinks
         files: ^(service/|\.github/|[^/]+$)
       - id: check-yaml
@@ -30,16 +29,13 @@ repos:
       - id: check-shebang-scripts-are-executable
         files: ^(service/|\.github/|[^/]+$)
       - id: detect-private-key
-        files: ^(service/|\.github/|[^/]+$)
       - id: forbid-submodules
         files: ^(service/|\.github/|[^/]+$)
       - id: check-added-large-files
-        files: ^(service/|\.github/|[^/]+$)
   - repo: https://github.com/betterleaks/betterleaks
     rev: v2.0.3
     hooks:
       - id: betterleaks
-        files: ^(service/|\.github/|[^/]+$)
   - repo: https://github.com/EbodShojaei/bake
     rev: v1.5.0
     hooks:

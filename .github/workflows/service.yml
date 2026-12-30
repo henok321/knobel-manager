@@ -14,7 +14,7 @@ on:
     paths:
       - "service/**"
       - "!service/**/*.md"
-      - ".github/**"
+      - ".github/workflows/service.yml"
       - ".pre-commit-config.yaml"
   pull_request:
     branches:
@@ -22,7 +22,7 @@ on:
     paths:
       - "service/**"
       - "!service/**/*.md"
-      - ".github/**"
+      - ".github/workflows/service.yml"
       - ".pre-commit-config.yaml"
 
 env:

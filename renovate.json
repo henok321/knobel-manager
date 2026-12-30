@@ -106,8 +106,8 @@
       "automerge": true
     },
     {
-      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge",
-      "matchFileNames": ["service/deploy/compose.yaml"],
+      "description": "A postgres major bump needs pg_upgrade on the server, never an automerge; local dev stays on the same major",
+      "matchFileNames": ["service/deploy/compose.yaml", "service/docker-compose.yml"],
       "matchPackageNames": ["postgres"],
       "matchUpdateTypes": ["major"],
       "enabled": false
