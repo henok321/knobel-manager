@@ -24,7 +24,8 @@
     },
     "version": {
       "api": "API",
-      "app": "App"
+      "app": "App",
+      "label": "Version"
     }
   },
   "header": {

@@ -6,7 +6,7 @@ import Header from './Header.tsx';
 
 const Layout = ({ children }: { children: ReactNode }) => (
   <AppShell
-    footer={{ height: { base: '5rem', sm: '3.5rem' } }}
+    footer={{ height: { base: '3rem', sm: '3.5rem' } }}
     header={{ height: '3.75rem' }}
     padding={0}
   >

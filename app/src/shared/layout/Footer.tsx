@@ -3,10 +3,16 @@ import {
   Anchor,
   Container,
   Group,
+  Popover,
+  SimpleGrid,
   Text,
   Tooltip,
 } from '@mantine/core';
-import { IconBrandGithub, IconLicense } from '@tabler/icons-react';
+import {
+  IconBrandGithub,
+  IconGitCommit,
+  IconLicense,
+} from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 
 import { useGetVersionQuery } from '../../store/api.ts';
@@ -15,25 +21,57 @@ import Logo from '../Logo.tsx';
 const GITHUB_URL = 'https://github.com/henok321/knobel-manager';
 const LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`;
 const APP_COMMIT = import.meta.env.VITE_COMMIT_SHA || 'dev';
+const MUTED =
+  'light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1))';
+
+const shortCommit = (commit: string) => commit.slice(0, 7);
 
 const CommitLink = ({ commit }: { commit?: string }) => {
-  if (!commit) return '–';
-  if (commit === 'dev') return commit;
+  if (!commit) return <Text size="sm">–</Text>;
+  if (commit === 'dev')
+    return (
+      <Text ff="monospace" size="sm">
+        dev
+      </Text>
+    );
   return (
     <Anchor
-      c="inherit"
+      ff="monospace"
       href={`${GITHUB_URL}/commit/${commit}`}
       rel="noopener noreferrer"
+      size="sm"
       target="_blank"
     >
-      {commit.slice(0, 7)}
+      {shortCommit(commit)}
     </Anchor>
+  );
+};
+
+const VersionInfo = () => {
+  const { t } = useTranslation();
+  const { data: apiVersion } = useGetVersionQuery();
+
+  return (
+    <Popover position="top-end" returnFocus shadow="md" trapFocus withArrow>
+      <Popover.Target>
+        <ActionIcon aria-label={t('common:footer.version.label')}>
+          <IconGitCommit size={16} stroke={1.5} />
+        </ActionIcon>
+      </Popover.Target>
+      <Popover.Dropdown>
+        <SimpleGrid cols={2} spacing="md" verticalSpacing={4}>
+          <Text size="sm">{t('common:footer.version.app')}</Text>
+          <CommitLink commit={APP_COMMIT} />
+          <Text size="sm">{t('common:footer.version.api')}</Text>
+          <CommitLink commit={apiVersion?.commit} />
+        </SimpleGrid>
+      </Popover.Dropdown>
+    </Popover>
   );
 };
 
 const Footer = () => {
   const { t } = useTranslation();
-  const { data: apiVersion } = useGetVersionQuery();
 
   return (
     <Container
@@ -46,13 +84,10 @@ const Footer = () => {
           '1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5))',
       }}
     >
-      <Group gap="md" justify="space-between" wrap="wrap">
-        <Group gap="xs">
+      <Group gap="xs" justify="space-between" wrap="nowrap">
+        <Group gap="xs" miw={0} wrap="nowrap">
           <Logo variant="mark" />
-          <Text
-            c="light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1))"
-            size="xs"
-          >
+          <Text c={MUTED} size="xs" truncate>
             {t('common:footer.copyright', {
               year: new Date().getFullYear(),
               author: 'Hendrik Brinkmann',
@@ -60,16 +95,8 @@ const Footer = () => {
           </Text>
         </Group>
 
-        <Group gap="xs">
-          <Text
-            c="light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-1))"
-            size="xs"
-          >
-            {t('common:footer.version.app')} <CommitLink commit={APP_COMMIT} />
-            {' · '}
-            {t('common:footer.version.api')}{' '}
-            <CommitLink commit={apiVersion?.commit} />
-          </Text>
+        <Group gap={4} wrap="nowrap">
+          <VersionInfo />
           <Tooltip label={t('common:footer.links.github')}>
             <ActionIcon
               aria-label={t('common:footer.links.github')}
